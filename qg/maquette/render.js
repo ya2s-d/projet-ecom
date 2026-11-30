@@ -1,6 +1,6 @@
 // node render.js -> PNG de la maquette (1440x960, x2)
 const { chromium } = require('playwright');
-const shots = [['01-aujourdhui-clair', 'today', 'light'], ['02-aujourdhui-sombre', 'today', 'dark'], ['03-horaire', 'horaire', 'light'], ['04-stats-sombre', 'stats', 'dark'], ['05-mobile', 'mobile', 'light']];
+const shots = [['01-aujourdhui-clair', 'today', 'light'], ['02-aujourdhui-sombre', 'today', 'dark'], ['03-horaire', 'horaire', 'light'], ['04-stats-sombre', 'stats', 'dark'], ['05-mobile', 'mobile', 'light'], ['06-ecole', 'ecole', 'light'], ['07-ecole-mobile', 'ecolem', 'light']];
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 2 });
   for (const [name, s, t] of (process.argv[2] ? shots.filter(x => x[0].includes(process.argv[2])) : shots)) {
