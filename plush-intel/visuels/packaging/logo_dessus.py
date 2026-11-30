@@ -19,5 +19,5 @@ M = np.linalg.inv(Hm) @ np.diag([6 / R, 6 / R, 1])
 w = cv2.warpPerspective(a, M, (ph.shape[1], ph.shape[0]), flags=cv2.INTER_AREA)
 w = cv2.GaussianBlur(w, (0, 0), .6)[..., None] * .95
 out = (ph * (1 - w) + np.array([178, 178, 178]) * w).astype(np.uint8)
-cv2.imwrite('maquette-boite-plush.png', out[540:2010, :])
+cv2.imwrite('plush-box-preview.png', out[540:2010, :])
 print('maquette ok')
