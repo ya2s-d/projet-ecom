@@ -139,3 +139,17 @@ table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;text-align:left;
 .allday.sm{margin:0 0 3px;padding:3px 7px;gap:5px;font-size:10.5px;border-radius:8px}
 .adr{display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr));gap:6px;margin:-2px 0 8px}
 .adr>div{min-width:0}
+/* mise en route */
+.onb .card{width:min(460px,100%);gap:12px;text-align:left}
+.onb h1{font-size:26px;text-align:center}
+.onb .onb-p{text-align:center;font-weight:650;font-size:13px;line-height:1.5;margin-top:-4px}
+.onb-steps{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:2px}
+.onb-steps i{width:26px;height:5px;border-radius:99px;background:var(--line2)}.onb-steps i.on{background:var(--brand)}
+.onb-steps span{font-size:10.5px;margin-left:6px}
+.onb-ol{padding-left:18px;font-size:13px;font-weight:600;line-height:1.7;color:var(--ink2)}
+.onb-ok{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--good) 10%,transparent);border:1px solid color-mix(in srgb,var(--good) 35%,transparent);color:var(--good);font-size:12.5px;font-weight:650;line-height:1.45}
+.onb-ok b{color:var(--ink);font-size:13.5px}
+.onb-warn{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--ink2);font-size:12.5px;font-weight:650;line-height:1.45}
+.onb-list{display:flex;flex-direction:column}
+.onb-list>button{padding:9px 2px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+.onb-nav{margin-top:6px}

@@ -2,6 +2,7 @@
 import { S, $, esc, ic, initDb, loadAll, realtime, onChange, emit, ins, upd, del, toast, today, weekday, saveSettings, errMsg, fromH } from './core.js';
 import * as V from './views.js';
 import * as SSm from './smartschool.js';
+import { ONB, onbView, onbAct, startOnboarding, onbPending } from './onboarding.js';
 import { CONFIG } from './config.js';
 
 const NAV = [
@@ -42,11 +43,12 @@ function tabs(on) {
   return `<nav class="tabs">${t('aujourdhui', 'Aujourd’hui', 'home')}${t('taches', 'Tâches', 'tasks')}<button class="fab" data-act="quick" aria-label="Ajouter">${ic('plus', 21, 2.6)}</button>${t('ecole', 'École', 'capi')}<button data-act="more" class="${['aujourdhui', 'taches', 'ecole'].includes(on) ? '' : 'on'}">${ic('menu', 20)}Plus</button></nav>`;
 }
 let deferred = false;
-const typing = () => { const a = document.activeElement; return a && a.closest && a.closest('.main') && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT') && a.value; };
+const typing = () => { const a = document.activeElement; return a && a.closest && a.closest('.main, .onb') && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT') && a.value; };
 function render() {
   if (!S.user) return;
   if (typing()) { deferred = true; return; }
   deferred = false;
+  if (ONB.on) { root.innerHTML = onbView(); return; }
   const r = route(), y = window.scrollY;
   root.innerHTML = `<div class="shell"><div class="app">${side(r)}<main class="main">${PAGES[r]()}</main></div></div>${tabs(r)}`;
   window.scrollTo(0, y);
@@ -70,6 +72,8 @@ const QUICK = [['Tâche', 'tasks', 'q-task'], ['Devoir', 'book', 'q-devoir'], ['
 // ---------- actions ----------
 async function act(a, el, e) {
   const id = el.dataset.id, ds = el.dataset;
+  if (a === 'onb-start') return startOnboarding();
+  if (a.startsWith('onb-')) return onbAct(a, el);
   switch (a) {
     case 'toggle': return V.toggleTask(id);
     case 'edit-task': return V.taskForm(S.tasks.find(t => t.id === id));
@@ -161,21 +165,8 @@ document.addEventListener('submit', async e => {
   if (f.dataset.form === 'msg') { await ins('messages', { author: 'moi', kind: 'message', body: v }); toast('Message laissé pour Claude'); }
   if (f.dataset.form === 'thought') await ins('thoughts', { body: v });
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('.ov')?.remove(); if (e.key === 'Enter' && !e.shiftKey && e.target.matches('[data-form] textarea')) { e.preventDefault(); e.target.closest('form').requestSubmit(); } });
-
-// ---------- premier lancement : catégories, matières et chiffres de départ ----------
-async function firstRun() {
-  if (S.settings || S.projects.length || S.subjects.length || S.mdefs.length) return;
-  await saveSettings({ display_name: 'Yasser', school_label: '6e secondaire', average_goal: 14, focus_goal_min: 180, theme: 'auto' });
-  const P = [['Plush', 'projet', '#8A4524', 'Lancer le test 1 et trouver une créa gagnante'], ['Contenu', 'contenu', '#1E9E8B', '2 vidéos organiques par jour'], ['Pizza Hut', 'job', '#E4573D', null], ['Perso', 'perso', '#A96BD6', null]];
-  for (const [i, [name, kind, color, goal]] of P.entries()) await ins('projects', { name, kind, color, goal, position: i });
-  const SU = [['Maths', '#5B6CF0'], ['Français', '#C2783F'], ['Néerlandais', '#D99A22'], ['Anglais', '#D0533F'], ['Chimie', '#1E9E8B'], ['Physique', '#3A9BD5'], ['Histoire', '#A96BD6']];
-  for (const [i, [name, color]] of SU.entries()) await ins('subjects', { name, color, position: i });
-  const pid = n => S.projects.find(p => p.name === n)?.id || null;
-  const M = [['Commandes Plush', '', 32, 'sum', 'up', true, 'Plush'], ['Vues organiques', 'vues', null, 'sum', 'up', true, 'Contenu'], ['Dépense pub', '€', null, 'sum', 'down', false, 'Plush'], ['Chiffre d’affaires Plush', '$', null, 'sum', 'up', false, 'Plush']];
-  for (const [i, [label, unit, goal, agg, direction, pinned, p]] of M.entries()) await ins('mdefs', { label, unit, goal, agg, direction, pinned, project_id: pid(p), position: i });
-  await ins('messages', { author: 'claude', kind: 'brief', body: 'Bienvenue dans ton QG. Commence par ton horaire de cours et tes devoirs de la semaine. Dès que tu me branches (Réglages, puis « Brancher Claude »), je lis tout et je te prépare tes journées ici.' });
-}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('.ov')?.remove(); if (e.key === 'Enter' && !e.shiftKey && e.target.matches('[data-form] textarea')) { e.preventDefault(); e.target.closest('form').requestSubmit(); }
+  if (e.key === 'Enter' && e.target.matches('#onb_name, #onb_link')) { e.preventDefault(); document.querySelector(e.target.id === 'onb_name' ? '[data-act=onb-name]' : '[data-act=onb-ss]')?.click(); } });
 
 // ---------- connexion ----------
 function loginView(msg = '') {
@@ -194,13 +185,15 @@ async function boot() {
   if (!data.session) return loginView();
   S.user = data.session.user;
   root.innerHTML = `<div class="login"><div class="orb" style="width:64px;height:64px"></div></div>`;
-  try { await loadAll(); await firstRun(); } catch (err) { root.innerHTML = `<div class="login"><div class="card"><h1 style="font-size:24px">Ta base ne répond pas</h1><p class="mute" style="font-weight:650">${esc(errMsg(err))}</p><p class="mute" style="font-size:12.5px">Vérifie que le fichier schema.sql a bien été lancé dans Supabase, puis recharge la page.</p></div></div>`; return; }
-  applyTheme(); realtime(); render(); SSm.autoSync();
+  try { await loadAll(); } catch (err) { root.innerHTML = `<div class="login"><div class="card"><h1 style="font-size:24px">Ta base ne répond pas</h1><p class="mute" style="font-weight:650">${esc(errMsg(err))}</p><p class="mute" style="font-size:12.5px">Vérifie que le fichier schema.sql a bien été lancé dans Supabase, puis recharge la page.</p></div></div>`; return; }
+  applyTheme(); realtime();
+  if (!S.settings || onbPending()) startOnboarding();
+  render(); SSm.autoSync();
 }
 if (!CONFIG.url || !CONFIG.key) {
   root.innerHTML = `<div class="login"><div class="card"><div class="orb" style="width:64px;height:64px;margin:0 auto"></div><h1 style="font-size:26px">QG</h1><p class="mute" style="font-weight:650">Il manque l’adresse de ta base Supabase dans config.js.</p></div></div>`;
 } else {
   window.sbc = initDb(CONFIG.url, CONFIG.key);
-  window.sbc.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { S.user = null; loginView(); } });
+  window.sbc.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { S.user = null; ONB.on = false; loginView(); } });
   boot();
 }

@@ -188,10 +188,11 @@ export async function syncSmartschool({ manual = false, reuse = false } = {}) {
     if (!evs.length) throw new Error('ton agenda Smartschool est vide');
     const p = plan(evs, S.settings?.smartschool_skip);
     SS.info = p.info;
+    if (p.info.myClass && !S.settings?.school_label) await saveSettings({ school_label: p.info.myClass });
     const r = await apply(p);
     SS.at = Date.now(); try { localStorage.setItem(AT, String(SS.at)); } catch { /* rien */ }
     const nt = summary(r.newTasks);
-    if (r.first) toast(`Smartschool branché : ${plural(p.blocks.filter(x => x.type === 'lesson').length, 'cours', 'cours')}${nt ? ', ' + nt : ''}`);
+    if (r.first) toast(`Smartschool branché : ${plural(p.blocks.filter(x => x.type === 'lesson' && x.s.d >= p.d0).length, 'cours à venir', 'cours à venir')}${nt ? ', ' + nt : ''}`);
     else if (nt) toast(`Smartschool : ${nt} en plus`);
     else if (manual) toast(r.guarded ? 'Smartschool a renvoyé un agenda presque vide : rien n’a été effacé' : 'Smartschool : tout est à jour');
   } catch (e) {
