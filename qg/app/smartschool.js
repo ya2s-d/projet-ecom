@@ -164,13 +164,11 @@ async function apply(p) {
 }
 
 // ---------- synchro ----------
+// Ta base Supabase va chercher l'agenda (fonction smartschool_ics de la mise à jour 2) : elle lit TON lien, et seulement le tien.
 async function fetchICS() {
-  const { data } = await sb.auth.getSession();
-  const tok = data?.session?.access_token; if (!tok) throw new Error('reconnecte-toi au QG');
-  const r = await fetch('/api/smartschool', { method: 'POST', headers: { Authorization: 'Bearer ' + tok } });
-  const t = await r.text();
-  if (!r.ok) { let m = ''; try { m = JSON.parse(t).error; } catch { /* pas du JSON */ } throw new Error(m || `erreur ${r.status}`); }
-  return t;
+  const { data, error } = await sb.rpc('smartschool_ics');
+  if (error) throw new Error(/smartschool_ics|schema cache|does not exist/i.test(error.message || '') ? 'ta base n’a pas encore la mise à jour Smartschool' : error.message);
+  return String(data || '');
 }
 const plural = (n, a, b) => `${n} ${n > 1 ? b : a}`;
 export function summary(tasks) {
