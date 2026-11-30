@@ -1,6 +1,7 @@
 // QG : pages et formulaires.
 import { S, esc, ic, today, addDays, diffDays, weekday, monday, fmtDay, fmtShort, fmtLong, cap, hm, toH, fromH, nowH, weekNo, relDay, dur, iso, parseD, fmtN,
   ins, upd, del, setValue, saveSettings, openForm, gauge, spark, bars, line, ring, toast } from './core.js';
+import { SS, ssOn, ssReady, forget, summary as ssSummary } from './smartschool.js';
 
 // ---------- référentiels ----------
 export const KINDS = [['tache', 'Tâche'], ['devoir', 'Devoir'], ['interro', 'Interro'], ['examen', 'Examen'], ['lecture', 'Lecture'], ['rappel', 'Rappel']];
@@ -20,7 +21,9 @@ const subjOptions = () => S.subjects.slice().sort(byPos).map(s => [s.id, s.name,
 const byPos = (a, b) => (a.position ?? 0) - (b.position ?? 0) || String(a.created_at).localeCompare(String(b.created_at));
 const byDue = (a, b) => (a.due_date || '9999').localeCompare(b.due_date || '9999') || (a.due_time || '99').localeCompare(b.due_time || '99') || (b.priority - a.priority);
 const isMine = t => t.assignee !== 'claude';
-const open = t => t.status !== 'done';
+const pastTest = t => (t.kind === 'interro' || t.kind === 'examen') && !!t.due_date && t.due_date < today();
+const open = t => t.status !== 'done' && !pastTest(t);
+const ssNote = r => r.source === 'smartschool' ? `<p class="mono mute" style="font-size:10.5px;margin-top:2px">Importé de Smartschool · se met à jour tout seul.</p>` : '';
 const doneOn = (t, d) => t.status === 'done' && t.done_at && iso(new Date(t.done_at)) === d;
 const blockColor = b => b.color || ((b.kind === 'cours' || b.kind === 'revision') && subj(b.subject_id)?.color) || proj(b.project_id)?.color || BK[b.kind]?.c || '#8A4524';
 const empty = (t, s = '') => `<div class="empty"><b>${t}</b>${s}</div>`;
@@ -47,7 +50,7 @@ export function taskForm(row = {}, defaults = {}) {
       { k: 'notes', label: 'Notes', type: 'textarea' },
     ],
     onSave: async o => { o.priority = Number(o.priority || 0); if (row.id) await upd('tasks', row.id, o); else await ins('tasks', o); },
-    onDelete: row.id ? () => del('tasks', row.id) : null,
+    onDelete: row.id ? async () => { await forget(row); await del('tasks', row.id); } : null, extra: ssNote(row),
   });
 }
 export async function toggleTask(id) {
@@ -99,7 +102,7 @@ export function blockForm(row = {}, defaults = {}) {
       if (o.end_time <= o.start_time) { toast('La fin doit être après le début'); throw new Error('heures'); }
       return row.id ? upd('blocks', row.id, o) : ins('blocks', o);
     },
-    onDelete: row.id ? () => del('blocks', row.id) : null,
+    onDelete: row.id ? async () => { await forget(row); await del('blocks', row.id); } : null, extra: ssNote(row),
   });
 }
 export function metricForm(row = {}) {
@@ -175,8 +178,22 @@ export function streak() {
 const verdict = s => s >= 80 ? ['Excellente journée', 'g'] : s >= 60 ? ['Bonne lancée', 'g'] : s >= 35 ? ['Ça avance', 'h'] : ['À relancer', 'u'];
 export function blocksOn(d) {
   const wd = weekday(d);
-  return S.blocks.filter(b => (b.date ? b.date === d : b.weekday === wd)).sort((a, b) => a.start_time.localeCompare(b.start_time));
+  return S.blocks.filter(b => !b.all_day && (b.date ? b.date === d : b.weekday === wd)).sort((a, b) => a.start_time.localeCompare(b.start_time) || a.end_time.localeCompare(b.end_time));
 }
+export const alldayOn = d => S.blocks.filter(b => b.all_day && b.date <= d && (b.end_date || b.date) >= d).sort((a, b) => a.date.localeCompare(b.date));
+function lanes(bl) {
+  const pos = new Map(); let grp = [], cols = [], end = -1;
+  const flush = () => { grp.forEach(([b, i]) => pos.set(b.id, [i, cols.length])); grp = []; cols = []; end = -1; };
+  for (const b of bl) {
+    const a = toH(b.start_time), e = Math.max(toH(b.end_time), a + .25);
+    if (grp.length && a >= end) flush();
+    let i = cols.findIndex(x => x <= a + 1e-6); if (i < 0) { i = cols.length; cols.push(e); } else cols[i] = e;
+    grp.push([b, i]); end = Math.max(end, e);
+  }
+  flush(); return pos;
+}
+const laneCss = (L, b, pad) => { const [i, n] = L.get(b.id) || [0, 1]; return n > 1 ? `left:calc(${pad}px + (100% - ${2 * pad}px) * ${i} / ${n});right:auto;width:calc((100% - ${2 * pad}px) / ${n} - 3px);` : ''; };
+const allday = (b, sm) => `<button class="allday${sm ? ' sm' : ''}" data-act="edit-block" data-id="${b.id}" style="--c:${esc(blockColor(b))}" title="${esc(b.title)}">${ic(b.color === '#3FA35B' ? 'sun' : 'flag', sm ? 11 : 13, 2.2)}<span>${esc(b.title)}</span>${!sm && b.end_date && b.end_date !== b.date ? `<span class="mono" style="margin-left:auto;font-size:10.5px;opacity:.8">jusqu’au ${fmtShort(b.end_date)}</span>` : ''}</button>`;
 function metricStat(m, end = today(), days = 7) {
   const vals = S.mvals.filter(v => v.metric_id === m.id);
   const span = (e, n) => { const s = addDays(e, -(n - 1)); return vals.filter(v => v.date >= s && v.date <= e).sort((a, b) => a.date.localeCompare(b.date)); };
@@ -211,14 +228,15 @@ export function topbar(title, sub, extra = '') {
   return `<header class="top"><div><h1>${title}</h1><div class="sub">${sub}</div></div>${extra}<div class="tools"><button class="ib hide-m" data-act="theme" aria-label="Changer de thème">${ic('moon', 16)}</button><button class="pb" data-act="quick">${ic('plus', 15, 2.4)}Ajouter</button></div></header>`;
 }
 function timeline(d, h0) {
-  const bl = blocksOn(d), n = nowH(), isT = d === today();
+  const bl = blocksOn(d), n = nowH(), isT = d === today(), L = lanes(bl), top = alldayOn(d).map(b => allday(b)).join('');
+  if (!bl.length) return top + empty('Pas de cours ni de bloc', '');
   let H0 = Math.min(...bl.map(b => Math.floor(toH(b.start_time))), isT ? Math.floor(n) - 1 : 24, 8), H1 = Math.max(...bl.map(b => Math.ceil(toH(b.end_time))), isT ? Math.ceil(n) + 1 : 0, 18);
   H0 = Math.max(0, H0); H1 = Math.min(24, Math.max(H1, H0 + 4)); const h = h0 || Math.max(300, Math.min(520, (H1 - H0) * 26)), PX = h / (H1 - H0);
-  let s = `<div class="tl" style="height:${h}px">`;
+  let s = `${top}<div class="tl" style="height:${h}px">`;
   for (let x = H0; x <= H1; x++) s += `<div class="h" style="top:${(x - H0) * PX}px">${x}h</div><div class="gl" style="top:${(x - H0) * PX}px"></div>`;
   for (const b of bl) {
     const a = toH(b.start_time), e = toH(b.end_time), c = blockColor(b), past = isT && e < n, short = (e - a) * PX < 34, light = b.kind === 'contenu' || b.kind === 'perso' || b.kind === 'sport';
-    s += `<button class="blk${light ? ' light' : ''}" data-act="edit-block" data-id="${b.id}" style="top:${(a - H0) * PX + 2}px;height:${Math.max(16, (e - a) * PX - 4)}px;${light ? '' : `background:linear-gradient(135deg,${esc(c)},color-mix(in srgb,${esc(c)} 72%,#000));`}${past ? 'opacity:.45;' : ''}${short ? 'padding:2px 10px;align-items:center;' : ''}">${short ? `<b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px">${light ? `<span style="color:${esc(c)}">●</span> ` : ''}${esc(b.title)} · ${hm(b.start_time)}</b>` : `<div class="bi"${light ? ` style="color:${esc(c)}"` : ''}>${ic(b.kind === 'job' ? 'pizza' : b.kind === 'cours' || b.kind === 'revision' ? 'book' : b.kind === 'contenu' ? 'video' : b.kind === 'perso' || b.kind === 'sport' ? 'heart' : 'bag', 13, 2.2)}</div><div style="min-width:0"><b>${esc(b.title)}</b><small>${hm(b.start_time)} – ${hm(b.end_time)}${isT && a <= n && e > n ? ' · en cours' : ''}</small></div>`}</button>`;
+    s += `<button class="blk${light ? ' light' : ''}" data-act="edit-block" data-id="${b.id}" style="${laneCss(L, b, 4)}top:${(a - H0) * PX + 2}px;height:${Math.max(16, (e - a) * PX - 4)}px;${light ? '' : `background:linear-gradient(135deg,${esc(c)},color-mix(in srgb,${esc(c)} 72%,#000));`}${past ? 'opacity:.45;' : ''}${short ? 'padding:2px 10px;align-items:center;' : ''}">${short ? `<b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px">${light ? `<span style="color:${esc(c)}">●</span> ` : ''}${esc(b.title)} · ${hm(b.start_time)}</b>` : `<div class="bi"${light ? ` style="color:${esc(c)}"` : ''}>${ic(b.kind === 'job' ? 'pizza' : b.kind === 'cours' || b.kind === 'revision' ? 'book' : b.kind === 'contenu' ? 'video' : b.kind === 'perso' || b.kind === 'sport' ? 'heart' : 'bag', 13, 2.2)}</div><div style="min-width:0"><b>${esc(b.title)}</b><small>${hm(b.start_time)} – ${hm(b.end_time)}${b.location ? ' · ' + esc(b.location) : ''}${isT && a <= n && e > n ? ' · en cours' : ''}</small></div>`}</button>`;
   }
   if (isT && n >= H0 && n <= H1) s += `<div class="now" style="top:${(n - H0) * PX}px"><span>${fromH(n)}</span></div>`;
   return s + '</div>';
@@ -268,7 +286,7 @@ export function pageToday() {
     ${card('s5', `<h3>Tâches du jour</h3><span class="mono mute" style="font-size:11px">${st.done.length} / ${list.length}</span><div class="r"><button class="ib sm" data-act="add-task" data-due="${d}" aria-label="Ajouter une tâche">${ic('plus', 14, 2.2)}</button></div>`,
       list.length ? list.map(t => taskRow(t)).join('') : empty('Rien pour aujourd’hui', 'Ajoute une tâche avec le bouton +.'))}
     ${card('s4', `<h3>Ton horaire</h3><span class="mono mute" style="font-size:11px">${fmtDay(d)}</span><div class="r"><button class="ib sm" data-act="add-block" data-date="${d}" aria-label="Ajouter un bloc">${ic('plus', 14, 2.2)}</button></div>`,
-      blocksOn(d).length ? timeline(d) : empty('Pas de bloc aujourd’hui', '<button class="lk" data-act="go" data-to="horaire">Remplir mon horaire</button>'))}
+      blocksOn(d).length || alldayOn(d).length ? timeline(d) : empty('Pas de bloc aujourd’hui', '<button class="lk" data-act="go" data-to="horaire">Remplir mon horaire</button>'))}
     ${card('s6', `<h3>Objectifs</h3><div class="r"><button class="ib sm" data-act="add-goal" aria-label="Ajouter un objectif">${ic('plus', 14, 2.2)}</button></div>`,
       goals.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 22px">${goals.map(goalLine).join('')}</div>` : empty('Aucun objectif', 'Ajoute ce que tu vises ce mois-ci.'))}
     ${card('s3', `<h3>Pensée</h3>${th ? `<span class="mono mute" style="font-size:10.5px">${fmtShort(th.created_at.slice(0, 10))}</span>` : ''}<div class="r mute">${ic('bulb', 16)}</div>`,
@@ -286,7 +304,7 @@ function goalLine(g) {
 }
 
 // ---------- TÂCHES ----------
-export const ui = { tf: 'today', tp: '', hw: 0, hd: null, ef: 'all', pdOpen: null };
+export const ui = { tf: 'today', tp: '', hw: 0, hd: null, ef: 'all', pdOpen: null, ssEdit: false };
 export function pageTasks() {
   const d = today(); let L = S.tasks.filter(t => t.kind !== 'rappel' || ui.tf === 'done');
   if (ui.tp === 'claude') L = L.filter(t => t.assignee === 'claude'); else if (ui.tp) L = L.filter(t => t.project_id === ui.tp || t.subject_id === ui.tp || (ui.tp === 'ecole' && SCHOOL.has(t.kind)));
@@ -294,7 +312,7 @@ export function pageTasks() {
   if (ui.tf === 'today') { const l = L.filter(t => open(t) && t.due_date && t.due_date < d).sort(byDue); if (l.length) groups.push(['En retard', l, 'bad']); groups.push(['Aujourd’hui', L.filter(t => open(t) && t.due_date === d).sort(byDue)]); groups.push(['Fait aujourd’hui', L.filter(t => doneOn(t, d))]); }
   else if (ui.tf === 'next') { const by = {}; L.filter(t => open(t) && t.due_date > d).sort(byDue).forEach(t => (by[t.due_date] = by[t.due_date] || []).push(t)); Object.entries(by).forEach(([k, v]) => groups.push([cap(relDay(k)) + (diffDays(d, k) > 6 ? '' : ` · ${fmtShort(k)}`), v])); }
   else if (ui.tf === 'nodate') groups.push(['Sans date', L.filter(t => open(t) && !t.due_date).sort((a, b) => b.priority - a.priority)]);
-  else groups.push(['Faites', L.filter(t => !open(t)).sort((a, b) => String(b.done_at).localeCompare(String(a.done_at))).slice(0, 60)]);
+  else groups.push(['Faites', L.filter(t => t.status === 'done').sort((a, b) => String(b.done_at).localeCompare(String(a.done_at))).slice(0, 60)]);
   const filt = [['', 'Tout'], ...S.projects.filter(p => p.status === 'actif').sort(byPos).map(p => [p.id, p.name, p.color]), ['ecole', 'École', '#5B6CF0'], ['claude', 'Pour Claude']];
   const nOpen = S.tasks.filter(t => open(t) && isMine(t) && t.kind !== 'rappel').length;
   return `${topbar('Tâches', `${nOpen} à faire au total`)}
@@ -309,12 +327,13 @@ export function pageSchedule() {
   const tot = {}; let all = 0;
   days.forEach(x => blocksOn(x).forEach(b => { const h = toH(b.end_time) - toH(b.start_time); tot[b.kind] = (tot[b.kind] || 0) + h; all += h; }));
   const H0 = 6, H1 = 24, n = H1 - H0, PX = 40, sel = ui.hd || d;
-  const grid = `<div class="days"><div></div>${days.map((x, i) => `<div class="day${x === d ? ' on' : ''}${i > 4 ? ' we' : ''}">${DAYS[i]}<small>${parseD(x).getDate()}</small></div>`).join('')}</div>
+  const AD = days.map(alldayOn), grid = `<div class="days"><div></div>${days.map((x, i) => `<div class="day${x === d ? ' on' : ''}${i > 4 ? ' we' : ''}">${DAYS[i]}<small>${parseD(x).getDate()}</small></div>`).join('')}</div>
+  ${AD.some(a => a.length) ? `<div class="adr"><div></div>${AD.map(a => `<div>${a.map(b => allday(b, 1)).join('')}</div>`).join('')}</div>` : ''}
   <div class="cols" style="height:${n * PX}px"><div style="position:relative">${Array.from({ length: n + 1 }, (_, i) => `<div class="ab mono mute" style="top:${i * PX - 7}px;right:8px;font-size:10px">${H0 + i}h</div>`).join('')}</div>
-  ${days.map((x, i) => `<div class="colz${i > 4 ? ' we' : ''}${x === d ? ' tod' : ''}" data-act="grid-add" data-date="${x}" data-h0="${H0}" data-px="${PX}">${blocksOn(x).map(b => { const a = Math.max(H0, toH(b.start_time)), e = toH(b.end_time), c = blockColor(b), light = b.kind === 'contenu' || b.kind === 'perso' || b.kind === 'sport';
-    return `<button class="wb${light ? ' light' : ''}" data-act="edit-block" data-id="${b.id}" style="top:${(a - H0) * PX + 2}px;height:${Math.max(18, (e - a) * PX - 4)}px;${light ? '' : `background:linear-gradient(135deg,${esc(c)},color-mix(in srgb,${esc(c)} 70%,#000))`}">${light ? `<span style="color:${esc(c)}">●</span> ` : ''}${e - a < 1.05 ? `<b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.title)}</b>` : `<b>${esc(b.title)}</b><small>${hm(b.start_time)}–${hm(b.end_time)}</small>`}</button>`; }).join('')}${x === d && nowH() >= H0 ? `<div class="now" style="top:${(nowH() - H0) * PX}px;left:-3px;right:-3px"><span>${fromH(nowH())}</span></div>` : ''}</div>`).join('')}</div>`;
+  ${days.map((x, i) => `<div class="colz${i > 4 ? ' we' : ''}${x === d ? ' tod' : ''}" data-act="grid-add" data-date="${x}" data-h0="${H0}" data-px="${PX}">${((L, bl) => bl.map(b => { const a = Math.max(H0, toH(b.start_time)), e = toH(b.end_time), c = blockColor(b), light = b.kind === 'contenu' || b.kind === 'perso' || b.kind === 'sport';
+    return `<button class="wb${light ? ' light' : ''}" data-act="edit-block" data-id="${b.id}" style="${laneCss(L, b, 3)}top:${(a - H0) * PX + 2}px;height:${Math.max(18, (e - a) * PX - 4)}px;${light ? '' : `background:linear-gradient(135deg,${esc(c)},color-mix(in srgb,${esc(c)} 70%,#000))`}">${light ? `<span style="color:${esc(c)}">●</span> ` : ''}${e - a < 1.05 ? `<b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.title)}</b>` : `<b>${esc(b.title)}</b><small>${hm(b.start_time)}–${hm(b.end_time)}</small>`}</button>`; }).join(''))(lanes(blocksOn(x)), blocksOn(x))}${x === d && nowH() >= H0 ? `<div class="now" style="top:${(nowH() - H0) * PX}px;left:-3px;right:-3px"><span>${fromH(nowH())}</span></div>` : ''}</div>`).join('')}</div>`;
   const mobileDay = `<div class="row gap6" style="flex-wrap:wrap">${days.map((x, i) => `<button class="chip flat${x === sel ? ' on' : ''}" style="padding:5px 11px" data-act="hd" data-v="${x}">${DAYS[i]} ${parseD(x).getDate()}</button>`).join('')}</div>
-  ${card('', `<h3>${cap(fmtLong(sel))}</h3><div class="r"><button class="ib sm" data-act="add-block" data-date="${sel}" aria-label="Ajouter un bloc">${ic('plus', 14, 2.2)}</button></div>`, blocksOn(sel).length ? timeline(sel, 420) : empty('Rien de prévu', 'Ajoute un cours, un shift ou un bloc de travail.'))}`;
+  ${card('', `<h3>${cap(fmtLong(sel))}</h3><div class="r"><button class="ib sm" data-act="add-block" data-date="${sel}" aria-label="Ajouter un bloc">${ic('plus', 14, 2.2)}</button></div>`, blocksOn(sel).length || alldayOn(sel).length ? timeline(sel, 420) : empty('Rien de prévu', 'Ajoute un cours, un shift ou un bloc de travail.'))}`;
   const nextB = []; for (let i = 0; i < 7 && nextB.length < 4; i++) { const x = addDays(d, i); blocksOn(x).forEach(b => { if (i > 0 || toH(b.end_time) > nowH()) nextB.push([x, b]); }); }
   return `${topbar('Horaire', `${fmtShort(m0)} – ${fmtShort(addDays(m0, 6))} · semaine ${weekNo(m0)}`, `<div class="row gap8"><button class="ib sm" data-act="hw" data-v="-1" aria-label="Semaine précédente">${ic('chevL', 15)}</button><button class="ib sm" data-act="hw" data-v="1" aria-label="Semaine suivante">${ic('chevR', 15)}</button>${ui.hw ? `<button class="gb" data-act="hw" data-v="0">Cette semaine</button>` : ''}</div>`)}
   <div class="row gap8 hide-m" style="flex-wrap:wrap">${BKINDS.map(([k, l, c]) => `<span class="chip flat" style="padding:4px 11px"><span class="pd" style="background:${c}"></span>${l}</span>`).join('')}<span class="mono mute" style="margin-left:auto;font-size:11px">Clique sur une case vide pour ajouter un bloc · clique sur un bloc pour le modifier</span></div>
@@ -371,9 +390,9 @@ export function pageSchool() {
   const F = ui.ef, L = sch.filter(t => F === 'all' || (F === 'dev' ? (t.kind === 'devoir' || t.kind === 'lecture') : F === t.kind)).sort(byDue);
   const grp = [['En retard', L.filter(t => t.due_date && t.due_date < d), 'bad'], ['Aujourd’hui', L.filter(t => t.due_date === d), 'bad'], ['Pour demain', L.filter(t => t.due_date === addDays(d, 1)), 'warn'], ['Cette semaine', L.filter(t => t.due_date > addDays(d, 1) && t.due_date <= sun)], ['Plus tard', L.filter(t => t.due_date > sun)], ['Sans date', L.filter(t => !t.due_date)]].filter(g => g[1].length);
   const plan = Array.from({ length: 7 }, (_, i) => addDays(d, i));
-  const rem = S.tasks.filter(t => t.kind === 'rappel' && open(t)).sort(byDue);
+  const rem = S.tasks.filter(t => t.kind === 'rappel' && open(t) && !(t.source === 'smartschool' && t.due_date && t.due_date < d)).sort(byDue);
   const subs = S.subjects.slice().sort(byPos);
-  return `${topbar('École', `${esc(S.settings?.school_label || 'Mon école')} · semaine ${weekNo(d)}`, nx ? `<span class="chip bad">${ic('flag', 13, 2.2)}${esc(subj(nx.subject_id)?.name || KL[nx.kind])} · J-${diffDays(d, nx.due_date)}</span>` : '')}
+  return `${topbar('École', `${esc(S.settings?.school_label || 'Mon école')} · semaine ${weekNo(d)}`, `<div class="row gap8" style="flex-wrap:wrap">${ssChip()}${nx ? `<span class="chip bad">${ic('flag', 13, 2.2)}${esc(subj(nx.subject_id)?.name || KL[nx.kind])} · J-${diffDays(d, nx.due_date)}</span>` : ''}</div>`)}
   <div class="grid">
     ${card('s3', `<span class="lbl">Prochain examen</span><span class="r mute">${ic('flag', 15)}</span>`, nx ? `<div class="row gap12" style="cursor:pointer" data-act="edit-task" data-id="${nx.id}"><div class="big" style="font-size:44px;color:var(--bad)">J-${diffDays(d, nx.due_date)}</div><div class="grow"><b style="font-size:14px">${esc(subj(nx.subject_id)?.name || '')}${nx.title ? ` · ${esc(nx.title)}` : ''}</b><div class="mono mute" style="font-size:11px">${fmtDay(nx.due_date)}${nx.exam_mode ? ' · ' + esc(nx.exam_mode) : ''}</div></div></div>
       ${tot ? `<div class="row" style="justify-content:space-between;font-size:11.5px;font-weight:700;margin:14px 0 6px"><span class="mute">Toute la session révisée</span><span class="mono">${dn} / ${tot} chap.</span></div><div class="bar"><i style="width:${dn / tot * 100}%;background:linear-gradient(90deg,#7C8BFF,#5B6CF0)"></i></div>` : ''}` : empty('Aucun examen prévu', `<button class="lk" data-act="add-task" data-kind="examen">Ajouter un examen</button>`))}
@@ -454,7 +473,30 @@ export function pageSettings() {
     <div class="fld"><label>Thème</label><div class="seg">${[['auto', 'Automatique'], ['light', 'Clair'], ['dark', 'Sombre']].map(([k, l]) => `<button class="${(s.theme || 'auto') === k ? 'on' : ''}" data-act="set-theme" data-v="${k}">${l}</button>`).join('')}</div></div>
     <button class="pb" style="align-self:flex-start" data-act="save-settings">${ic('check', 15, 2.4)}Enregistrer</button></div>`)}
   ${card('s6', `<h3>Matières</h3><div class="r"><button class="ib sm" data-act="add-subject" aria-label="Ajouter">${ic('plus', 14, 2.2)}</button></div>`, S.subjects.slice().sort(byPos).map(x => `<button class="row gap10" style="padding:8px 0;border-bottom:1px solid var(--line);width:100%;text-align:left" data-act="edit-subject" data-id="${x.id}"><span class="pd" style="background:${esc(x.color)}"></span><b class="grow" style="font-size:13px">${esc(x.name)}</b>${ic('edit', 13)}</button>`).join('') || empty('Aucune matière', ''))}
+  ${ssCard()}
   ${card('s6', `<h3>Brancher Claude sur ton QG</h3>`, `<ol style="padding-left:18px;font-size:13px;font-weight:600;line-height:1.7;color:var(--ink2)"><li>Ouvre claude.ai, puis <b>Réglages → Connecteurs</b>.</li><li>Ajoute <b>Supabase</b> et connecte ton compte.</li><li>Dans un chat, demande : « Lis mon QG et prépare ma journée ».</li></ol>`)}
   ${card('s6', `<h3>Compte</h3>`, `<p class="mute" style="font-size:12.5px;font-weight:650;margin-bottom:12px">Tes données sont dans ta base Supabase. Ton QG marche sans Claude.</p><button class="gb" data-act="logout">${ic('logout', 14)}Se déconnecter</button>`)}</div>`;
+}
+
+// ---------- SMARTSCHOOL ----------
+function ssWhen() { if (!SS.at) return 'jamais'; const x = new Date(SS.at); return iso(x) === today() ? x.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' }) : fmtShort(iso(x)); }
+function ssChip() {
+  if (!ssReady()) return '';
+  if (!ssOn()) return `<a class="chip flat" href="#reglages">${ic('link', 13, 2.2)}Brancher Smartschool</a>`;
+  return `<button class="chip flat${SS.err ? ' bad' : ''}" data-act="ss-sync" title="Synchroniser maintenant">${ic(SS.busy ? 'clock' : SS.err ? 'bell' : 'check', 13, 2.4)}${SS.busy ? 'Synchro…' : SS.err ? 'Smartschool : réessayer' : `Smartschool · ${ssWhen()}`}</button>`;
+}
+function ssCard() {
+  const head = `<h3>Smartschool</h3>${ssOn() ? '<span class="tag g">branché</span>' : '<span class="tag c">synchro auto</span>'}`;
+  if (!ssReady()) return card('s12', head, `<p class="mute" style="font-size:12.5px;font-weight:650">Ta base n’a pas encore la mise à jour Smartschool. Colle le code SQL que Claude t’a donné dans Supabase (<b>SQL Editor → Run</b>), puis recharge cette page.</p>`);
+  if (!ssOn() || ui.ssEdit) return card('s12', head, `<ol style="padding-left:18px;font-size:13px;font-weight:600;line-height:1.7;color:var(--ink2);margin-bottom:12px"><li>Dans Smartschool, ouvre le <b>Planner</b>.</li><li>Cherche <b>Synchroniser</b> (lien iCal) et copie le lien.</li><li>Colle-le ici. Cours, interros, devoirs et congés arrivent tout seuls et se mettent à jour.</li></ol>
+    <div class="row gap8" style="flex-wrap:wrap"><input class="inp" style="flex:1;min-width:200px" id="ss_url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…smartschool.be/planner/sync/ics/…"><button class="pb" data-act="ss-save">${ic('link', 14, 2.2)}Brancher</button>${ssOn() ? '<button class="gb" data-act="ss-cancel">Annuler</button>' : ''}</div>
+    <p class="mono mute" style="font-size:10.5px;margin-top:8px">Le lien reste dans ta base privée. Il n’est jamais publié.</p>`);
+  const d = today(), up = S.tasks.filter(t => t.source === 'smartschool' && t.status !== 'done' && t.due_date && t.due_date >= d), nb = S.blocks.filter(b => b.source === 'smartschool' && !b.all_day && b.date >= d).length, i = SS.info;
+  return card('s12', head + `<div class="r"><button class="gb" data-act="ss-sync">${ic(SS.busy ? 'clock' : 'check', 14, 2.2)}${SS.busy ? 'Synchro…' : 'Synchroniser'}</button></div>`,
+    `<p style="font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.5">Dernière synchro : ${ssWhen()} · ${nb} cours à venir${up.length ? ' · ' + ssSummary(up) : ''}. Elle se refait toute seule à l’ouverture et toutes les 15 min.</p>
+    ${SS.err ? `<p style="font-size:12.5px;font-weight:700;color:var(--bad);margin-top:6px">Dernier essai raté : ${esc(SS.err)}</p>` : ''}
+    ${i ? `<div class="lbl" style="margin:14px 0 8px">Tes cours · touche pour masquer ou afficher</div><div class="chips">${i.courses.map(c => `<button data-act="ss-course" data-v="${esc(c.name)}" class="${c.hidden ? '' : 'on'}"${c.hidden ? ' style="text-decoration:line-through;opacity:.75"' : ''}>${esc(c.name)}${c.auto && c.hidden ? ' · auto' : ''}</button>`).join('')}</div>
+      ${i.courses.some(c => c.auto) ? '<p class="mute" style="font-size:11.5px;font-weight:650;margin-top:8px;line-height:1.45">« auto » : cours d’une autre option, à la même heure qu’un de tes cours de groupe. Masqué d’office ; touche-le si tu le suis.</p>' : ''}` : ''}
+    <div class="row gap10" style="margin-top:14px;flex-wrap:wrap"><button class="gb" data-act="ss-edit">${ic('edit', 13)}Changer le lien</button><button class="danger" data-act="ss-unplug">Débrancher</button></div>`);
 }
 export { saveSettings };

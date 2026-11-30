@@ -1,6 +1,7 @@
 // QG : démarrage, connexion, navigation et actions.
 import { S, $, esc, ic, initDb, loadAll, realtime, onChange, emit, ins, upd, del, toast, today, weekday, saveSettings, errMsg, fromH } from './core.js';
 import * as V from './views.js';
+import * as SSm from './smartschool.js';
 import { CONFIG } from './config.js';
 
 const NAV = [
@@ -21,7 +22,7 @@ function applyTheme() { const t = S.settings?.theme || 'auto'; if (t === 'auto')
 function counts() {
   const d = today(), mine = t => t.status !== 'done' && t.assignee !== 'claude';
   return {
-    taches: S.tasks.filter(t => mine(t) && t.kind !== 'rappel' && t.due_date && t.due_date <= d).length,
+    taches: S.tasks.filter(t => mine(t) && t.kind !== 'rappel' && t.due_date && t.due_date <= d && !((t.kind === 'interro' || t.kind === 'examen') && t.due_date < d)).length,
     projets: S.projects.filter(p => p.status === 'actif' && p.kind !== 'ecole').length,
     produits: S.products.filter(p => p.stage !== 'abandonne').length,
     devoirs: S.tasks.filter(t => mine(t) && (t.kind === 'devoir' || t.kind === 'lecture')).length,
@@ -123,6 +124,12 @@ async function act(a, el, e) {
       await saveSettings({ display_name: g('set_name') || null, school_label: g('set_school') || null, average_goal: Number(g('set_avg')) || 14, focus_goal_min: Math.round(Number(g('set_focus')) || 180) });
       return toast('Réglages enregistrés');
     }
+    case 'ss-sync': return SSm.syncSmartschool({ manual: true });
+    case 'ss-save': { if (await SSm.saveLink(document.getElementById('ss_url')?.value)) { V.ui.ssEdit = false; render(); } return; }
+    case 'ss-edit': V.ui.ssEdit = true; return render();
+    case 'ss-cancel': V.ui.ssEdit = false; return render();
+    case 'ss-course': return SSm.toggleCourse(ds.v);
+    case 'ss-unplug': if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Confirmer : débrancher et retirer les cours importés'; return; } await SSm.unplug(); V.ui.ssEdit = false; return render();
     case 'logout': await window.sbc.auth.signOut(); location.hash = ''; location.reload(); return;
     case 'quick': {
       const m = menu('Ajouter', QUICK);
@@ -188,7 +195,7 @@ async function boot() {
   S.user = data.session.user;
   root.innerHTML = `<div class="login"><div class="orb" style="width:64px;height:64px"></div></div>`;
   try { await loadAll(); await firstRun(); } catch (err) { root.innerHTML = `<div class="login"><div class="card"><h1 style="font-size:24px">Ta base ne répond pas</h1><p class="mute" style="font-weight:650">${esc(errMsg(err))}</p><p class="mute" style="font-size:12.5px">Vérifie que le fichier schema.sql a bien été lancé dans Supabase, puis recharge la page.</p></div></div>`; return; }
-  applyTheme(); realtime(); render();
+  applyTheme(); realtime(); render(); SSm.autoSync();
 }
 if (!CONFIG.url || !CONFIG.key) {
   root.innerHTML = `<div class="login"><div class="card"><div class="orb" style="width:64px;height:64px;margin:0 auto"></div><h1 style="font-size:26px">QG</h1><p class="mute" style="font-weight:650">Il manque l’adresse de ta base Supabase dans config.js.</p></div></div>`;
