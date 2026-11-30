@@ -265,3 +265,15 @@ Yasser Kejiou, 17 ans, Bruxelles (Schaerbeek), dernière année de secondaire. E
 20. Nommage strict de chaque pub, avec UTM dynamiques.
 
 Détail, sources et débats : `plush-intel/00_knowledge/playbook-meta-ads-2026.md`.
+
+---
+
+## 13. Le QG (appli perso de Yasser)
+
+- **Appli** : https://qg-yasser.vercel.app, code dans `qg/app/` (JS sans framework). Vercel ne publie **que** `qg/app` (`vercel.json` à la racine) : rien d'autre du dépôt ne doit être servi.
+- **Base** : Supabase, projet `jrfcbhvsbdpbvxkvipjj`. Schéma : `qg/supabase/schema.sql`, et `migration-02-smartschool.sql` pour Smartschool. Claude y accède par le **connecteur Supabase** de claude.ai : lire le QG, répondre à ses questions, écrire ses shifts et ses tâches.
+- **Son compte** = le plus ancien de `auth.users`. Les inscriptions sont fermées : un ami = un compte ajouté à la main (Authentication → Add user), qui passe par la mise en route de l'appli.
+- **Smartschool** : l'appli se synchronise seule (fonction SQL `smartschool_ics`, lien dans `settings.smartschool_ics`). **Le lien iCal ne va jamais dans le dépôt.** Il est en math 4h + sciences 6h : « Mathématiques 61 » et « Biologie 61 » sont masqués d'office.
+- **Shifts Pizza Hut** (fiche « 780 Evere », ligne YASSER, nouvelle chaque semaine) : un bloc daté par shift dans `schedule_blocks` (`kind = 'job'`, `title = 'Pizza Hut'`, `project_id` = le projet « Pizza Hut »). La somme doit égaler le total imprimé sur sa ligne : la ligne d'en dessous déborde parfois sur la sienne.
+- **Jamais** la clé `service_role` ou secrète dans le code. Seule la clé publishable est dans `qg/app/config.js`.
+- **À vérifier au premier branchement (30 nov.)** : `migration-02` lancée ? Shifts de la semaine présents ? Jeu. 3/12 17:15-22:00 et sam. 5/12 17:30-22:30.
