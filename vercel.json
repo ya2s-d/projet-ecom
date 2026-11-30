@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "buildCommand": "echo 'QG : seul le dossier qg/app est publie'",
+  "outputDirectory": "qg/app",
+  "headers": [
+    { "source": "/(.*)", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] }
+  ]
+}
