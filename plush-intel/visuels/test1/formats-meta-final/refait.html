@@ -17,6 +17,12 @@ html,body{width:1080px;height:1080px;overflow:hidden;background:#F4F0EA}
 .card{position:absolute;right:34px;top:34px;background:rgba(251,248,243,.97);border-radius:26px;padding:28px 36px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
 .card p{font:500 44px/1.26 Pop;color:#141414}
 .card em{display:block;font:600 44px/1.26 Pop;font-style:normal;color:#A86B45;margin-top:16px}
+.list{position:absolute;right:34px;top:330px;width:448px;background:rgba(251,248,243,.97);border-radius:26px;padding:26px 30px 22px;box-shadow:0 12px 30px rgba(0,0,0,.16);transform:rotate(-2deg)}
+.list h4{font:600 40px/1.1 Pop;color:#141414}.list small{display:block;font:500 20px Pop;color:#8C8580;margin:4px 0 14px}
+.list li{list-style:none;display:flex;align-items:center;gap:13px;font:500 27px/1.78 Pop;color:#141414;white-space:nowrap}
+.list li s{text-decoration-thickness:2px;color:#6E6862}
+.ck{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+.ck.on{background:#D3963A}.ck.off{border:3px solid #D3963A}
 .dram{position:absolute;left:24px;bottom:226px;font:500 18px Pop;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .bar{position:absolute;left:0;right:0;bottom:0;height:212px;background:#F4F0EA}
 .logo{position:absolute;left:48px;top:30px;font:700 62px LS;letter-spacing:-.035em;color:#141414}
@@ -33,9 +39,14 @@ html,body{width:1080px;height:1080px;overflow:hidden;background:#F4F0EA}
 <body><div id="c"></div>
 <script>
 const v = new URLSearchParams(location.search).get('v');
+const ok = '<span class="ck on"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9.5l4 4L15 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>', no = '<span class="ck off"></span>';
+const top22 = `<div class="veil"></div><div class="head" style="width:760px"><b style="font-size:70px">New place.<br>New shower head.</b></div>
+  <div class="list"><h4>Moving day</h4><small>Today 9:41 AM</small><ul>
+  <li>${ok}<s>Keys</s></li><li>${ok}<s>Wifi</s></li><li>${ok}<span style="font-weight:600">Swap the shower head</span></li><li>${no}Couch</li><li>${no}Kitchen boxes</li></ul></div>`;
+const pos = { 20: '50% 0', 28: '50% 0', 22: '50% 36%' }[v];
 const top20 = `<div class="veil"></div><div class="head"><b>You changed your shampoo 3 times.</b><i>Never the water.</i></div>`;
 const top28 = `<div class="card"><p>The friend who said<br>it was a waste of $75</p><em>now wants the link.</em></div>`;
-document.getElementById('c').innerHTML = `<img class="photo" src="sources/photo-${v}.webp">${v === '20' ? top20 : top28}
+document.getElementById('c').innerHTML = `<img class="photo" src="sources/photo-${v}.webp" style="object-position:${pos}">${v === '20' ? top20 : v === '22' ? top22 : top28}
   <div class="dram">Dramatization</div>
   <div class="bar"><div class="logo">plush</div><div class="duo">Duo · 2 cartridges</div><div class="ship">Free US shipping · 60-day guarantee</div>
     <div class="right"><div class="old">$144.02</div><div class="price">$74.99</div><div class="lt">LIMITED-TIME PRICE</div></div></div>

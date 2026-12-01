@@ -75,7 +75,7 @@ Filter capabilities refer to what the filter is designed to reduce, not to the g
 | 04 | You think about everything you put on your skin | `C22_ANG-skincare_PER-P1_AW-PA_FMT-info_HK-I04_V1_T1` |
 | 06 | Your city publishes what's in your water (produit) | `C04_ANG-ccr_PER-P1_AW-PA_FMT-stat_HK-I06_V1_T1` |
 | 12 | 2 cartridges. 6 months. (fond noir) | `C09_ANG-duo_PER-P1_AW-PR_FMT-stat_HK-I12_V1_T1` |
-| 22 | New place. New shower head. (couple) | `C21_ANG-emmenag_PER-P2_AW-PA_FMT-ugc_HK-I22_V1_T1` |
+| 22 | New place. New shower head. (couple, **carré refait le 1er déc.** sur la photo entière : `formats-meta-final/22_1x1.jpg`) | `C21_ANG-emmenag_PER-P2_AW-PA_FMT-ugc_HK-I22_V1_T1` |
 | 24 | Stronger pressure. Filtered water. | `C19_ANG-pression_PER-P3_AW-SA_FMT-ugc_HK-I24_V1_T1` |
 | 25 | You paid $75 for a shower head? | `C03_ANG-prix12m_PER-P3_AW-PR_FMT-ugc_HK-I25_V1_T1` |
 | 28 | The friend who said it was a waste of $75 (**refaite le 1er déc.** : `formats-meta-final/`) | `C03_ANG-prix12m_PER-P3_AW-PR_FMT-ugc_HK-I28_V1_T1` |
