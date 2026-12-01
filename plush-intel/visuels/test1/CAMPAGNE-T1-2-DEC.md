@@ -49,10 +49,10 @@ Free US shipping. On day 59, if you don't love it, you get all your money back.
 Filter capabilities refer to what the filter is designed to reduce, not to the guaranteed presence of those substances in your water. Individual results vary. Not a medical device and not intended to diagnose, treat, cure or prevent any condition.
 ```
 
-## 4. Ensemble A : 29 images (les versions corrigées à la main par Yasser, à partir de `formats-meta/NN_1x1.jpg`, `NN_9x16.jpg`, `NN_191x1.jpg`)
+## 4. Ensemble A : 27 images (27 et 29 abandonnées le 1er déc.) (les versions corrigées à la main par Yasser, à partir de `formats-meta/NN_1x1.jpg`, `NN_9x16.jpg`, `NN_191x1.jpg`)
 | N° | Image | Nom de l'ad |
 |---|---|---|
-| 01 | First thing we unpacked | `C21_ANG-emmenag_PER-P2_AW-PA_FMT-ugc_HK-I01_V1_T1` |
+| 01 | First thing we unpacked (**version de Yasser** en 3 formats : `formats-meta-final/`) | `C21_ANG-emmenag_PER-P2_AW-PA_FMT-ugc_HK-I01_V1_T1` |
 | 02 | What's in the Duo box | `C09_ANG-duo_PER-P1_AW-PR_FMT-ugc_HK-I02_V1_T1` |
 | 03 | Swap the one your landlord picked | `C02_ANG-builtin_PER-P2_AW-SA_FMT-diag_HK-I03_V1_T1` |
 | 05 | Skincare 9 steps, shower water zero | `C22_ANG-skincare_PER-P1_AW-PA_FMT-info_HK-I05_V1_T1` |
@@ -68,7 +68,7 @@ Filter capabilities refer to what the filter is designed to reduce, not to the g
 | 17 | Things Plush won't do | `C11_ANG-honnete_PER-P5_AW-PR_FMT-note_HK-I17_V1_T1` |
 | 18 | New apartment. New shower head. | `C21_ANG-emmenag_PER-P2_AW-PA_FMT-stat_HK-I18_V1_T1` |
 | 19 | Renting? You don't need a plumber | `C05_ANG-install_PER-P2_AW-SA_FMT-stat_HK-I19_V1_T1` |
-| 20 | You changed your shampoo 3 times | `C18_ANG-shampoo_PER-P1_AW-PA_FMT-ugc_HK-I20_V1_T1` |
+| 20 | You changed your shampoo 3 times (**refaite le 1er déc.** sur la photo entière : `formats-meta-final/`) | `C18_ANG-shampoo_PER-P1_AW-PA_FMT-ugc_HK-I20_V1_T1` |
 | 21 | Your city publishes what's in your water | `C04_ANG-ccr_PER-P1_AW-PA_FMT-ugc_HK-I21_V1_T1` |
 | 23 | SMS : wait, you paid $75 for a shower head? | `C03_ANG-prix12m_PER-P3_AW-PR_FMT-sms_HK-I23_V1_T1` |
 | 26 | "You need a plumber for that." | `C05_ANG-install_PER-P2_AW-SA_FMT-ugc_HK-I26_V1_T1` |
@@ -78,9 +78,7 @@ Filter capabilities refer to what the filter is designed to reduce, not to the g
 | 22 | New place. New shower head. (couple) | `C21_ANG-emmenag_PER-P2_AW-PA_FMT-ugc_HK-I22_V1_T1` |
 | 24 | Stronger pressure. Filtered water. | `C19_ANG-pression_PER-P3_AW-SA_FMT-ugc_HK-I24_V1_T1` |
 | 25 | You paid $75 for a shower head? | `C03_ANG-prix12m_PER-P3_AW-PR_FMT-ugc_HK-I25_V1_T1` |
-| 27 | Your landlord picked the cheapest one. | `C02_ANG-builtin_PER-P2_AW-SA_FMT-ugc_HK-I27_V1_T1` |
-| 28 | The friend who said it was a waste of $75 | `C03_ANG-prix12m_PER-P3_AW-PR_FMT-ugc_HK-I28_V1_T1` |
-| 29 | The math on a $74.99 shower head (les 2 amies) | `C03_ANG-prix12m_PER-P3_AW-PR_FMT-ugc_HK-I29_V1_T1` |
+| 28 | The friend who said it was a waste of $75 (**refaite le 1er déc.** : `formats-meta-final/`) | `C03_ANG-prix12m_PER-P3_AW-PR_FMT-ugc_HK-I28_V1_T1` |
 
 **À surveiller à J+1** : quasi-doublons que Meta peut compter comme un seul concept (04/05 · 06/21 · 10/12 · 18/22 · 23/24 · 25 à 29 avec 26). Si le score « Creative diversity » de A est « Low », on retire les doublons qui n'ont pas dépensé, en gardant un seul de 25 à 29.
 
