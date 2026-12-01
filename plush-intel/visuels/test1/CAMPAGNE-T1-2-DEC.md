@@ -78,17 +78,17 @@ Filter capabilities refer to what the filter is designed to reduce, not to the g
 | # | Fichier | Nom de l'ad |
 |---|---|---|
 | 1 | V02-idee-passoire.mp4 | `C20_ANG-idee_PER-P1_AW-UN_FMT-skit_HK-71_V1_T1` |
-| 2 | V03-pommeau-du-proprio.mp4 | `C02_ANG-builtin_PER-P2_AW-PA_FMT-pov_HK-72_V1_T1` |
+| 2 | organiques/serie-4/R02-astuce-locataire-depart.mp4 (« renter tip nobody tells you », 1,1 k vues Insta) | `C02_ANG-builtin_PER-P2_AW-PA_FMT-pov_HK-R02_V1_T1` |
 | 3 | V05-cartoon-goutte-d-eau.mp4 | `C13_ANG-trajet_PER-P1_AW-UN_FMT-anim_HK-73_V1_T1` |
 | 4 | V06-pate-a-modeler-remedes.mp4 | `C18_ANG-shampoo_PER-P1_AW-PA_FMT-clay_HK-74_V1_T1` |
-| 5 | V07-whats-inside.mp4 | `C10_ANG-compo_PER-P5_AW-SA_FMT-demo_HK-75_V1_T1` |
-| 6 | V08-1998-vs-2026.mp4 | `C12_ANG-1998_PER-P1_AW-UN_FMT-comp_HK-76_V1_T1` |
-| 7 | V09-couple-emmenagement.mp4 | `C21_ANG-emmenag_PER-P2_AW-PA_FMT-ugc_HK-77_V1_T1` |
+| 5 | organiques/O06-whats-inside.mp4 (« what is inside a shower filter? », 1,8 k) | `C10_ANG-compo_PER-P5_AW-UN_FMT-demo_HK-O06_V1_T1` |
+| 6 | organiques/O07-1998.mp4 (« your shower head is from 1998 », 1,2 k) | `C12_ANG-1998_PER-P1_AW-UN_FMT-comp_HK-O07_V1_T1` |
+| 7 | organiques/O03-jour-1-location.mp4 (« things you replace on day 1 of a rental », 841) | `C21_ANG-emmenag_PER-P2_AW-PA_FMT-ugc_HK-O03_V1_T1` |
 | 8 | V10-dialogue-75-dollars.mp4 | `C03_ANG-prix12m_PER-P3_AW-PR_FMT-pod_HK-49_V3_T1` |
 | 9 | hooks/V11-H2-filter-your-shower.mp4 | `C09_ANG-duo_PER-P1_AW-PR_FMT-unbox_HK-H2_V1_T1` |
 | 10 | longues/L1-megan-trois-shampooings.mp4 | `C18_ANG-shampoo_PER-P1_AW-PA_FMT-long_HK-79_V1_T1` |
 
-Si tes stats organiques arrivent avant la publication, on remplace les vidéos qui ont raté les seuils (vues au-delà de 3 s ≥ 50 %, durée moyenne ≥ 40 %).
+**1er déc., stats Insta** : 4 vidéos remplacées par leur version organique, même vidéo mais accroche prouvée (V03 → R02, V07 → O06, V08 → O07, V09 → O03). Vues seulement, pas la rétention : c'est le test payant qui tranche à J+3. Les versions organiques finissent par « plush · link in bio » : bancal dans une pub, mais pas bloquant.
 
 ## 6. Publier ce soir
 Meta vérifie chaque pub (de quelques minutes à quelques heures) : publier ce soir pour partir à 6h.
