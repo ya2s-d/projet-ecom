@@ -1,7 +1,8 @@
 # Campagne du test 1 : à créer le mar. 1er déc. au soir, départ le mer. 2 déc. à 6h (minuit à New York)
 
 Réglages : CLAUDE.md §4 · grille de décision : CLAUDE.md §5 · base : `LANCEMENT-T1.md` (20 nov.), mise à jour ici.
-**Changements depuis le 20 nov.** : les 20 images sont choisies parmi tes 29 (`formats-meta/`, tes versions corrigées sans prix barré) ; la vidéo 9 passe de V11-H6 (carte de fin Black Friday) à V11-H2.
+**Changements depuis le 20 nov.** : la vidéo 9 passe de V11-H6 (carte de fin Black Friday) à V11-H2.
+**1er déc. au soir (décision de Yasser)** : **les 29 images** partent (pas 20). « BLACK FRIDAY PRICE » → **« LIMITED-TIME PRICE »** sur 20 à 24 et 26 à 29 (3 formats) → dossier **`formats-meta-v2/`** (script `formats-meta/remplace_bf.py`, rien d'autre ne change). Cartes de fin de V11-H2 et L1 : « Black Friday price » → « Limited-time price » → **`videos/sans-black-friday/`**.
 
 ## 0. Avant de créer (10 min)
 - Shopify > Paramètres > Événements clients : le pixel Meta en **« Always on »**.
@@ -48,7 +49,7 @@ Free US shipping. On day 59, if you don't love it, you get all your money back.
 Filter capabilities refer to what the filter is designed to reduce, not to the guaranteed presence of those substances in your water. Individual results vary. Not a medical device and not intended to diagnose, treat, cure or prevent any condition.
 ```
 
-## 4. Ensemble A : 20 images (`formats-meta/NN_1x1.jpg`, `NN_9x16.jpg`, `NN_191x1.jpg`)
+## 4. Ensemble A : 29 images (`formats-meta-v2/NN_1x1.jpg`, `NN_9x16.jpg`, `NN_191x1.jpg`)
 | N° | Image | Nom de l'ad |
 |---|---|---|
 | 01 | First thing we unpacked | `C21_ANG-emmenag_PER-P2_AW-PA_FMT-ugc_HK-I01_V1_T1` |
@@ -71,8 +72,17 @@ Filter capabilities refer to what the filter is designed to reduce, not to the g
 | 21 | Your city publishes what's in your water | `C04_ANG-ccr_PER-P1_AW-PA_FMT-ugc_HK-I21_V1_T1` |
 | 23 | SMS : wait, you paid $75 for a shower head? | `C03_ANG-prix12m_PER-P3_AW-PR_FMT-sms_HK-I23_V1_T1` |
 | 26 | "You need a plumber for that." | `C05_ANG-install_PER-P2_AW-SA_FMT-ugc_HK-I26_V1_T1` |
+| 04 | You think about everything you put on your skin | `C22_ANG-skincare_PER-P1_AW-PA_FMT-info_HK-I04_V1_T1` |
+| 06 | Your city publishes what's in your water (produit) | `C04_ANG-ccr_PER-P1_AW-PA_FMT-stat_HK-I06_V1_T1` |
+| 12 | 2 cartridges. 6 months. (fond noir) | `C09_ANG-duo_PER-P1_AW-PR_FMT-stat_HK-I12_V1_T1` |
+| 22 | New place. New shower head. (couple) | `C21_ANG-emmenag_PER-P2_AW-PA_FMT-ugc_HK-I22_V1_T1` |
+| 24 | Stronger pressure. Filtered water. | `C19_ANG-pression_PER-P3_AW-SA_FMT-ugc_HK-I24_V1_T1` |
+| 25 | You paid $75 for a shower head? | `C03_ANG-prix12m_PER-P3_AW-PR_FMT-ugc_HK-I25_V1_T1` |
+| 27 | Your landlord picked the cheapest one. | `C02_ANG-builtin_PER-P2_AW-SA_FMT-ugc_HK-I27_V1_T1` |
+| 28 | The friend who said it was a waste of $75 | `C03_ANG-prix12m_PER-P3_AW-PR_FMT-ugc_HK-I28_V1_T1` |
+| 29 | The math on a $74.99 shower head (les 2 amies) | `C03_ANG-prix12m_PER-P3_AW-PR_FMT-ugc_HK-I29_V1_T1` |
 
-**En réserve** (quasi-doublons, Meta les compterait comme un seul concept) : 04 (même angle que 05) · 06 (même accroche que 21) · 12 (même offre que 10) · 22 (même accroche que 18) · 24 (même photo que 23) · 25, 27, 28, 29 (même scène que 26).
+**À surveiller à J+1** : quasi-doublons que Meta peut compter comme un seul concept (04/05 · 06/21 · 10/12 · 18/22 · 23/24 · 25 à 29 avec 26). Si le score « Creative diversity » de A est « Low », on retire les doublons qui n'ont pas dépensé, en gardant un seul de 25 à 29.
 
 ## 5. Ensemble B : 10 vidéos (`videos/`)
 | # | Fichier | Nom de l'ad |
@@ -85,8 +95,8 @@ Filter capabilities refer to what the filter is designed to reduce, not to the g
 | 6 | organiques/O07-1998.mp4 (« your shower head is from 1998 », 1,2 k) | `C12_ANG-1998_PER-P1_AW-UN_FMT-comp_HK-O07_V1_T1` |
 | 7 | organiques/O03-jour-1-location.mp4 (« things you replace on day 1 of a rental », 841) | `C21_ANG-emmenag_PER-P2_AW-PA_FMT-ugc_HK-O03_V1_T1` |
 | 8 | V10-dialogue-75-dollars.mp4 | `C03_ANG-prix12m_PER-P3_AW-PR_FMT-pod_HK-49_V3_T1` |
-| 9 | hooks/V11-H2-filter-your-shower.mp4 | `C09_ANG-duo_PER-P1_AW-PR_FMT-unbox_HK-H2_V1_T1` |
-| 10 | longues/L1-megan-trois-shampooings.mp4 | `C18_ANG-shampoo_PER-P1_AW-PA_FMT-long_HK-79_V1_T1` |
+| 9 | sans-black-friday/V11-H2-filter-your-shower.mp4 | `C09_ANG-duo_PER-P1_AW-PR_FMT-unbox_HK-H2_V1_T1` |
+| 10 | sans-black-friday/L1-megan-trois-shampooings.mp4 | `C18_ANG-shampoo_PER-P1_AW-PA_FMT-long_HK-79_V1_T1` |
 
 **1er déc., stats Insta** : 4 vidéos remplacées par leur version organique, même vidéo mais accroche prouvée (V03 → R02, V07 → O06, V08 → O07, V09 → O03). Vues seulement, pas la rétention : c'est le test payant qui tranche à J+3. Les versions organiques finissent par « plush · link in bio » : bancal dans une pub, mais pas bloquant.
 

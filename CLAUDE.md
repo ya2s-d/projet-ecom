@@ -54,7 +54,7 @@ Yasser Kejiou, 17 ans, Bruxelles (Schaerbeek), dernière année de secondaire. E
 | Production des créas | Surtout **Higgsfield** (connecté, style « What If » pour les vidéos) et **Kai AI**, à partir des formats concurrents qui marchent, avec plein d'angles et plusieurs formats UGC en IA (§6) | 10-11 nov. |
 | Cartouche | **3 mois**, partout (site, ebook, emails) | 10 nov. |
 | Garantie | **60 jours** : « On day 59, if you don't love it, you get all your money back. » | — |
-| Fournisseur | n° 1, Shenzhen Calux. **Solo 21,50 €, Duo 27,08 €, livraison et droits US compris (DDP)**. Délai réel ~7 jours, « 7–12 business days » affiché | 22 oct. |
+| Fournisseur | **Nouveau fournisseur (1er déc.) : Solo 20,50 $, Duo 25,40 $ livrés aux US** ; stickers et cartes de remerciement à 3 $ les 100 chacun. **À confirmer par écrit** : droits compris (DDP), délai, filetage ½" NPT, débit. Ancien : Shenzhen Calux, Solo 21,50 €, Duo 27,08 € DDP, ~7 jours | 22 oct. · 1er déc. |
 | Réserve | **396 € intouchables** : c'est le 2e essai, jamais un coussin | 5 sept. |
 
 ---
@@ -88,15 +88,15 @@ Yasser Kejiou, 17 ans, Bruxelles (Schaerbeek), dernière année de secondaire. E
 |---|---|
 | Prix | Solo 59,99 $ · **Duo 74,99 $** (présélectionné) · cartouche 29 $ · Shipping Protection 4,99 $ |
 | Frais de paiement | **4,9 % + 0,25 €** : les cartes US paient le tarif « international » de 2,9 %, plus 2 % de conversion USD → EUR. Les 1,6 % ne valent que pour les cartes européennes |
-| Marge par commande | Duo **34,97 $** · Solo **28,07 $** (après COGS, frais et 6 % de retours, avec 1 € = 1,16 $) |
+| Marge par commande | **Duo 40,92 $ · Solo 32,45 $** avec le nouveau fournisseur (avant : 34,97 $ et 28,07 $), après COGS, stickers et carte, frais et 6 % de retours, avec 1 € = 1,16 $ |
 | Panier moyen | **70,49 $** (70 % Duo / 30 % Solo, hypothèse) |
-| **CPA de break-even** | 32,90 $ = 28 € réellement payés = **23 € dans Ads Manager** |
+| **CPA de break-even** | 38,38 $ = 33 € réellement payés = **27 € dans Ads Manager** (avant le nouveau fournisseur : 23 €) |
 | CPA cible | **16,50 €** dans Ads Manager |
-| Rentabilité | **ROAS de break-even dans Ads Manager : 2,59** · **MER de break-even (CA Shopify ÷ facture Meta TTC) : 2,14**. La vérité, c'est le MER Shopify |
+| Rentabilité | **ROAS de break-even dans Ads Manager : 2,22** · **MER de break-even (CA Shopify ÷ facture Meta TTC) : 1,84** (avant : 2,59 et 2,14). La vérité, c'est le MER Shopify |
 | Valeur client à 90 jours | ≈ la 1re commande : le Duo contient déjà la 2e cartouche. **On n'achète jamais un client à perte en comptant sur les cartouches** |
-| Test de 5-6 jours | 907,50-1 089 € débités, donc **~32 à 38 commandes** pour finir à zéro (~6,4 par jour) |
+| Test de 5-6 jours | 907,50-1 089 € débités, donc **~28 à 33 commandes** pour finir à zéro (~5,5 par jour) |
 
-**La grille par créa, à appliquer à J+3 et J+5** (matrice §5) :
+**La grille par créa, à appliquer à J+3 et J+5** (matrice §5). Elle garde 23 € et 16,50 €, posés avant le nouveau fournisseur : plus stricte que le nouveau point mort (27 €), donc plus sûre.
 
 | Dépense de la créa | Condition | Décision |
 |---|---|---|
@@ -114,7 +114,7 @@ Yasser Kejiou, 17 ans, Bruxelles (Schaerbeek), dernière année de secondaire. E
   - s'il y a au moins une gagnante, la CBO du test devient la **CBO de scaling** (70 % du budget) et les nouveaux tests partent dans une **nouvelle CBO** (30 %) ;
   - les gagnantes y sont déplacées **par post ID**, pour garder leurs likes et commentaires ;
   - le partage 80/20 ne s'applique qu'au-dessus de 300 €/jour ;
-  - on monte de +20 % tous les 3 jours si le CPA sur 3 jours glissants est ≤ 23 € et le MER ≥ 2,14. Jamais de doublement.
+  - on monte de +20 % tous les 3 jours si le CPA sur 3 jours glissants est ≤ 23 € et le MER ≥ 1,84 (2,14 avant le nouveau fournisseur). Jamais de doublement.
 - **0 achat, ou MER < 1 à J+5** : stop. On diagnostique la fiche, l'offre, le paiement et le tracking avant de remettre un euro.
 
 **Tracking, à vérifier avant le 1er euro** :
@@ -251,7 +251,7 @@ Yasser Kejiou, 17 ans, Bruxelles (Schaerbeek), dernière année de secondaire. E
 6. On coupe sans discuter aux seuils posés avant : 23 € + 0 ajout au panier + CTR < 0,8 % · 47 € + 0 achat · 70 € + CPA > 35 €.
 7. Une gagnante = 3 achats ou plus à ≤ 16,50 €. On l'itère tout de suite en 3 variantes (hook, format, persona).
 8. On scale par paliers de +20 % tous les 3 jours, jamais en doublant.
-9. La rentabilité se lit dans Shopify : MER de break-even 2,14 (sur la facture Meta TTC).
+9. La rentabilité se lit dans Shopify : MER de break-even 1,84 depuis le nouveau fournisseur (2,14 avant), sur la facture Meta TTC.
 10. Le tracking est vérifié avant le 1er euro (« Always on », API Conversions, achat test).
 11. On juge sur la fenêtre 7 jours après clic, recoupée avec les UTM.
 12. Aucune allégation non prouvée.
