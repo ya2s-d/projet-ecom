@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 9:16 des images 20 et 28 sans IA : photo entière en pleine largeur, accroche dans une bande crème en haut, barre de prix en bas. ?v=20 ou ?v=28 -->
+<style>
+@font-face{font-family:Pop;src:url(../carrousels-anim/fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:Pop;src:url(../carrousels-anim/fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Pop;src:url(../carrousels-anim/fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:LS;src:url(../carrousels-anim/fonts/LeagueSpartan-VF.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F0EA}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Pop;background:#F4F0EA}
+.top{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 64px 28px}
+.top b{font:600 62px/1.1 Pop;color:#141414;letter-spacing:-.01em}
+.top i{font:600 48px/1.2 Pop;font-style:normal;color:#A86B45;margin-top:12px}
+.top p{font:500 46px/1.22 Pop;color:#141414}
+.top em{font:600 46px/1.22 Pop;font-style:normal;color:#A86B45;margin-top:8px}
+.photo{position:absolute;left:0;width:1080px;display:block}
+.dram{position:absolute;left:24px;font:500 18px Pop;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:212px;background:#F4F0EA}
+.logo{position:absolute;left:48px;top:30px;font:700 62px LS;letter-spacing:-.035em;color:#141414}
+.duo{position:absolute;left:48px;top:108px;font:500 33px Pop;color:#141414}
+.ship{position:absolute;left:48px;top:157px;font:500 23px Pop;color:#6E6862}
+.right{position:absolute;right:46px;top:16px;text-align:right}
+.old{position:relative;display:inline-block;font:500 40px/1.1 Pop;color:#8C8580}
+.old:after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:4px;background:#A86B45;border-radius:2px}
+.price{font:700 118px/1 Pop;color:#141414;letter-spacing:-.02em;margin-top:2px}
+.lt{font:600 22px/1.2 Pop;letter-spacing:.06em;color:#A86B45;margin-top:6px}
+.badge{position:absolute;left:478px;width:156px;height:156px;border-radius:50%;background:#A86B45;border:7px solid #F4F0EA;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.badge span{font:500 26px/1 Pop;letter-spacing:.04em}.badge strong{font:700 52px/1 Pop;margin-top:2px}
+</style></head>
+<body><div id="c"></div>
+<script>
+const v = new URLSearchParams(location.search).get('v');
+const W = { 20: [896, 1120], 28: [880, 1168] }[v], ph = Math.round(1080 * W[1] / W[0]), band = 1920 - 212 - ph;
+const txt = v === '20' ? '<b>You changed your<br>shampoo 3 times.</b><i>Never the water.</i>' : '<p>The friend who said<br>it was a waste of $75</p><em>now wants the link.</em>';
+document.getElementById('c').innerHTML = `<div class="top" style="height:${band}px">${txt}</div>
+  <img class="photo" src="sources/photo-${v}.webp" style="top:${band}px;height:${ph}px">
+  <div class="dram" style="top:${band + ph - 34}px">Dramatization</div>
+  <div class="bar"><div class="logo">plush</div><div class="duo">Duo · 2 cartridges</div><div class="ship">Free US shipping · 60-day guarantee</div>
+    <div class="right"><div class="old">$144.02</div><div class="price">$74.99</div><div class="lt">LIMITED-TIME PRICE</div></div></div>
+  <div class="badge" style="top:${1920 - 212 - 86}px"><span>SAVE</span><strong>48%</strong></div>`;
+</script></body></html>
