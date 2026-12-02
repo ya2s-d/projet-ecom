@@ -83,6 +83,8 @@ Filter capabilities refer to what the filter is designed to reduce, not to the g
 **À surveiller à J+1** : quasi-doublons que Meta peut compter comme un seul concept (04/05 · 06/21 · 10/12 · 18/22 · 23/24 · 25 à 29 avec 26). Si le score « Creative diversity » de A est « Low », on retire les doublons qui n'ont pas dépensé, en gardant un seul de 25 à 29.
 
 ## 5. Ensemble B : 10 vidéos (`videos/`)
+
+**Décision de Yasser (2 déc.)** : l'ensemble B part avec **ses 14 vidéos** du dossier « PLUSH ADS PRETE » (V01P, V02P, V03P, V04P, V05P, V06P, V07P, V08P, V09P, V010P, V11, L1PP, L2P, I3P) **+ R02**, soit 15. Les remplacements O06, O07 et O03 ne sont pas faits : on revoit après J+3. À surveiller : à J+1, le score « Creative diversity » (doublons de 1re seconde : V01P/V02P, V03P/V04P/V11, L2P/V09P, I3P/V05P) ; à J+3, beaucoup de vidéos seront sous 12 € de dépense, donc pas encore lisibles (règle « non testée »). Le tableau ci-dessous est l'ancien plan.
 | # | Fichier | Nom de l'ad |
 |---|---|---|
 | 1 | V02-idee-passoire.mp4 | `C20_ANG-idee_PER-P1_AW-UN_FMT-skit_HK-71_V1_T1` |
