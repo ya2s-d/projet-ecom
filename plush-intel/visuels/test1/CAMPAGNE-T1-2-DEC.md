@@ -2,7 +2,7 @@
 
 Réglages : CLAUDE.md §4 · grille de décision : CLAUDE.md §5 · base : `LANCEMENT-T1.md` (20 nov.), mise à jour ici.
 **Changements depuis le 20 nov.** : la vidéo 9 passe de V11-H6 (carte de fin Black Friday) à V11-H2.
-**1er déc. au soir (décision de Yasser)** : **les 29 images** partent (pas 20). ⚠️ **`formats-meta-v2/` est refusé par Yasser : ne pas l'utiliser.** Il corrige lui-même à la main les images de `formats-meta/` (et les cartes de fin des vidéos) ; on importe ses versions. « BLACK FRIDAY PRICE » → **« LIMITED-TIME PRICE »** sur 20 à 24 et 26 à 29 (3 formats) → dossier **`formats-meta-v2/`** (script `formats-meta/remplace_bf.py`, rien d'autre ne change). Cartes de fin de V11-H2 et L1 : « Black Friday price » → « Limited-time price » → **`videos/sans-black-friday/`**.
+**1er déc. au soir (décision de Yasser)** : **les 29 images** partent (pas 20). ⚠️ **`formats-meta-v2/` est refusé par Yasser : ne pas l'utiliser.** Il corrige lui-même à la main les images de `formats-meta/` ; on importe ses versions. Les 2 vidéos corrigées (`videos/sans-black-friday/`) sont gardées. « BLACK FRIDAY PRICE » → **« LIMITED-TIME PRICE »** sur 20 à 24 et 26 à 29 (3 formats) → dossier **`formats-meta-v2/`** (script `formats-meta/remplace_bf.py`, rien d'autre ne change). Cartes de fin de V11-H2 et L1 : « Black Friday price » → « Limited-time price » → **`videos/sans-black-friday/`**.
 
 ## 0. Avant de créer (10 min)
 - Shopify > Paramètres > Événements clients : le pixel Meta en **« Always on »**.
