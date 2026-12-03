@@ -1,5 +1,7 @@
 # PLUSH — carte d'insert + stickers : textes définitifs
 
+> ⚠️ **3 déc. 2026 — tailles réelles du fournisseur : carte 105 × 74 mm (A7) et sticker 40 × 20 mm (logo `plush` crème sur brun, posé sur le dessus de la boîte).** Maquettes, textes et fichiers d'impression : `plush-intel/visuels/packaging/carte-sticker/` (`maquette.html`, `export.js`, `fait_sticker.py`). La carte 100 × 150 mm et les 2 stickers ci-dessous sont l'ancienne version.
+
 > Réécrit le 3 octobre 2026 après trois corrections de Yasser :
 > **(1)** l'avatar client manquait → `plush-avatar-client.md`, à lire avant celui-ci ·
 > **(2)** aucune vidéo n'existe et il n'y en aura pas → **tous les QR vidéo supprimés,
