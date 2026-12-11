@@ -5,6 +5,14 @@
 >
 > ⚠️ **Garder l'ancienne boutique ouverte jusqu'à la fin de l'import.** La nouvelle boutique va chercher les 110 fichiers directement sur l'ancienne : le conteneur de Claude ne peut pas les télécharger.
 
+## Point du 11 déc. au soir : à lire en premier
+
+- **Connexion.** Dans la session de l'export, le changement de boutique a coupé l'accès Shopify. Yasser reconnecte Shopify sur claude.ai/customize/connectors (la **nouvelle** boutique, avec l'accès aux thèmes), puis ouvre une nouvelle session.
+- **Images.** Yasser pense les avoir déjà importées lui-même. Commencer par comparer les fichiers de la nouvelle boutique à `files` dans l'export, par nom. N'ajouter que les manquants. Noter les noms qui ont changé, par exemple avec un suffixe ajouté par Shopify : il faudra les corriger dans le thème.
+- **Thème.** Yasser télécharge le zip et l'importe sans le publier.
+- **Politiques.** Les versions Contact et Conditions au nom de LESBOUT LLC sont dans `policies/*-LLC-a-valider.html`. Les montrer à Yasser et ne les appliquer qu'après son oui.
+- **Shopify Payments.** Le dossier est en cours : LLC à membre unique, et le représentant est l'oncle. La question du SSN reste ouverte. L'import n'en dépend pas.
+
 ## Le dossier
 
 | Fichier | Contenu |
@@ -48,7 +56,7 @@ Pour l'import, prendre les politiques de `shopify/policies/` : même texte que l
 | 7 | **Code** `PLUSHFAM` | −20 %, une fois par client, cumulable avec la livraison seulement |
 | 8 | **Livraison** | Profil général : zones « United States » et « Rest of world », gratuites, avec les mêmes noms et descriptions |
 | 9 | **Marchés** | United States et International. Si l'API bloque, Yasser les crée dans Paramètres > Marchés |
-| 10 | **Politiques** | Remboursement, livraison, contact et conditions : `shopPolicyUpdate` avec les fichiers de `shopify/policies/`. Voir aussi le §5 |
+| 10 | **Politiques** | `shopPolicyUpdate`. Remboursement et livraison viennent de `shopify/policies/`. Contact et Conditions viennent de `policies/*-LLC-a-valider.html`, **après le oui de Yasser** |
 | 11 | **Thème** | <ul><li>Chercher `1112/3618/6451` (les anciennes URLs du CDN) et les vidéos `.mov`, puis les corriger ;</li><li>Poser le hero v5.1 (`shopify/liquid-perso/plush-hero.liquid`, après l'upload de `cut-face.png`) ;</li><li>Faire une capture d'écran du résultat.</li></ul>**On ne publie qu'après le oui de Yasser** |
 | 12 | **Emails** | Remplacer l'ancien préfixe CDN par le nouveau dans les fichiers listés sous `cdn_en_dur`. Les noms de fichiers ne changent pas |
 | 13 | **Contrôle final** | Tableau ancien / nouveau : fichiers, produits, prix, variantes, pages, menus, code, zones |
