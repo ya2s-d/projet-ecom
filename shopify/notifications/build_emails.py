@@ -3,7 +3,7 @@ Output: shopify/notifications/plush/<name>.liquid and <name>.subject.txt
 They are pushed to Shopify as the EN translation of each EmailTemplate (translationsRegister, keys body_html and title)."""
 import os, calendar, datetime
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plush')
-CDN = 'https://cdn.shopify.com/s/files/1/1112/3618/6451/files/'
+CDN = 'https://cdn.shopify.com/s/files/1/1134/7430/6387/files/'
 LOGO = CDN + 'plush-email-logo.png?v=1795092462'
 HERO_DUO = CDN + 'plush-email-hero-duo.jpg?v=1795092463'
 HERO_SHOWER = CDN + 'plush-email-hero-shower.jpg?v=1795092463'

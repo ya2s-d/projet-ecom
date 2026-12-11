@@ -205,6 +205,7 @@ L'API officielle `ads_archive` ne couvre les pubs commerciales que si elles sont
 
 - 11 déc., soir : **header de l'accueil v5.1** (`shopify/liquid-perso/plush-hero.liquid`). Il est relu avec le skill `ux-that-sells` : bouton visible sans attendre le script, produit nommé, contraste ≥ 4,5:1, polices non bloquantes. Yasser a validé la v5.1. **L'idée d'appli / SaaS est gelée** jusqu'aux 3 cases de `idees-outils.md` : test 1 mené jusqu'à J+5, 3 problèmes vécus notés, 10 vendeurs prêts à payer.
 - 11 déc., nuit : **Yasser change de boutique Shopify.** L'export complet de l'ancienne est dans `shopify/migration/` (lecture seule). Le hero v5.1 n'a pas été posé dans l'ancienne boutique, il le sera dans la nouvelle. Suite : Yasser importe le zip du thème et connecte Claude à la nouvelle boutique avec l'accès aux thèmes, puis Claude importe tout dans une nouvelle session (README du dossier). L'ancienne boutique reste ouverte jusqu'à la fin de l'import. La nouvelle est au nom de **LESBOUT LLC** (Wyoming, membre unique : l'oncle).
+- 11 déc., fin de soirée : **import fait** dans la nouvelle boutique (produits, packs, PLUSHFAM, pages, menus, marchés US + International, thème corrigé + hero v5.1, non publié). Reste : politiques et emails à coller par Yasser, publication du thème, suppression des 51 doublons et du marché « Belgique » après son oui. Détail : `shopify/migration/README.md`.
 
 ## Prochaines actions
 

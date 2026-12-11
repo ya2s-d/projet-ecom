@@ -1,17 +1,27 @@
 # Migration vers la nouvelle boutique Shopify
 
 > **Export fait le 11 déc. 2026**, en lecture seule : rien n'a changé dans l'ancienne boutique (`fjviid-pb.myshopify.com`, myplush.us).
-> **Import : à faire** dans une nouvelle session Claude connectée à la nouvelle boutique.
+> **Import : fait le 11 déc. au soir** dans la nouvelle boutique (`x0aszs-0w.myshopify.com`). Résultat et reste à faire juste en dessous.
 >
 > ⚠️ **Garder l'ancienne boutique ouverte jusqu'à la fin de l'import.** La nouvelle boutique va chercher les 110 fichiers directement sur l'ancienne : le conteneur de Claude ne peut pas les télécharger.
 
-## Point du 11 déc. au soir : à lire en premier
+## Résultat de l'import (11 déc. au soir) : à lire en premier
 
-- **Connexion.** Dans la session de l'export, le changement de boutique a coupé l'accès Shopify. Yasser reconnecte Shopify sur claude.ai/customize/connectors (la **nouvelle** boutique, avec l'accès aux thèmes), puis ouvre une nouvelle session.
-- **Images.** Yasser pense les avoir déjà importées lui-même. Commencer par comparer les fichiers de la nouvelle boutique à `files` dans l'export, par nom. N'ajouter que les manquants. Noter les noms qui ont changé, par exemple avec un suffixe ajouté par Shopify : il faudra les corriger dans le thème.
-- **Thème.** Yasser télécharge le zip et l'importe sans le publier.
-- **Politiques.** Les versions Contact et Conditions au nom de LESBOUT LLC sont dans `policies/*-LLC-a-valider.html`. Les montrer à Yasser et ne les appliquer qu'après son oui.
-- **Shopify Payments.** Le dossier est en cours : LLC à membre unique, et le représentant est l'oncle. La question du SSN reste ouverte. L'import n'en dépend pas.
+| Élément | Nouvelle boutique | État |
+|---|---|---|
+| Fichiers | Les 102 images de Yasser + 8 vidéos + `avis_plush.txt`, tous présents. 51 « .png » sont devenus « .jpg » : ce sont des JPEG, Shopify a corrigé l'extension. Ajoutés : `cut-face.png` (hero) et les 4 icônes `.webp` | ✓ · **51 doublons à supprimer** (créés par Claude à la 2e importation), après le oui de Yasser |
+| 3 produits | Mêmes handles, prix, prix barrés, variantes (Duo en 1er), SKU, catégorie, `seo.hidden`, modèle `cardridge`, 7 photos du pommeau dans l'ordre, la photo de la cartouche | ✓ |
+| Canaux | Pommeau : Boutique en ligne, Point de vente, Shop. Cartouche et Shipping Protection : Boutique en ligne | ✓ · Google et Facebook une fois les applis installées (sans Shipping Protection) |
+| Collection, pages, menus | `frontpage` « Home page » (le pommeau) · `contact`, `our-story` · `data-sharing-opt-out` (créée par Shopify) sur le modèle `our-story` · menu principal (5 liens) et pied de page (Search + Your Privacy Choices) | ✓ |
+| Bloc des packs | Définition `plush_bundle` (39 champs, storefront `PUBLIC_READ`) + entrée `main` avec ses 4 images. Le bloc s'affiche sur la fiche | ✓ · le badge dit encore « BLACK FRIDAY » |
+| PLUSHFAM | −20 %, une fois par client, tout le catalogue, cumulable avec la livraison, actif depuis le 11 déc., sans fin | ✓ |
+| Livraison et marchés | La boutique est en « livraison par marché » : marchés **United States** et **International** (235 pays) créés, chacun avec sa livraison gratuite (mêmes noms et descriptions). Zones aussi ajoutées au profil général | ✓ · **Shopify a créé un marché « Belgique »** (et une zone « Domestic » à 7 € / 11 €) : à supprimer après le oui de Yasser |
+| Politiques remboursement et livraison | Le connecteur n'a pas le droit `write_legal_policies` | ⏳ **Yasser colle** `shopify/policies/refund-policy.html` et `shipping-policy.html` (Paramètres > Politiques, bouton `<>`) |
+| Contact et Conditions (LLC) | Brouillons dans `policies/*-LLC-a-valider.html` | ⏳ après le oui de Yasser, collés par lui |
+| Thème | « Copie de olivia-15-2-7 » (non publié) : ancien CDN remplacé partout, 4 vidéos repointées, `27.png`/`24.png` → `.jpg`, **hero v5.1 posé en haut** (sous la ligne de garanties), ancien diaporama masqué (pas supprimé). Capture faite, rendu OK sur PC et téléphone | ✓ · publication après le oui de Yasser · vérifier que cette copie est bien à jour avec le thème en ligne |
+| Emails | URLs passées au nouveau CDN dans `shopify/notifications/` et `liquid-perso/` | ⏳ Yasser colle les modèles (Paramètres > Notifications) |
+
+Les références à des images absentes (une trentaine, images de démo du thème Olivia : logos de magazines, icônes svgrepo…) l'étaient déjà dans l'ancienne boutique : rien de perdu.
 
 ## Le dossier
 
@@ -73,7 +83,8 @@ Pour l'import, prendre les politiques de `shopify/policies/` : même texte que l
   - Translate & Adapt ne sert plus si la boutique est en anglais. Filey, seulement si tu t'en servais.
 - [ ] **Emails** : coller les 9 modèles et l'email de l'ebook (`shopify/notifications/plush/`), une fois que Claude a changé les URLs. Directement en anglais, puisque c'est la langue principale.
 - [ ] **Paiements** : Shopify Payments au nom du nouveau propriétaire.
-- [ ] **Confidentialité** : activer la page « Your privacy choices » et générer la politique de confidentialité depuis le modèle de Shopify. Puis mettre le modèle `our-story` sur la page `data-sharing-opt-out`.
+- [x] **Confidentialité** : la page « Your Privacy Choices » et la politique de confidentialité existent (Shopify), la page est sur le modèle `our-story`.
+- [ ] **Politiques** : coller remboursement et livraison (`shopify/policies/`), puis Contact et Conditions LLC après validation.
 - [ ] **Clients** : la boutique n'a aucune vraie commande. S'il y a des inscrits à la newsletter, faire Clients > Exporter, puis Importer. **Le CSV ne va jamais dans le dépôt.**
 - [ ] **Tracking** (CLAUDE.md §5) :
   - pixel en « Always on » ;
