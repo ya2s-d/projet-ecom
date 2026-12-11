@@ -203,6 +203,8 @@ L'API officielle `ads_archive` ne couvre les pubs commerciales que si elles sont
 
 - 11 déc. : point de situation, voir « Point du 11 déc. » en haut. Le test 1 n'a pas été lancé. Plan proposé : l'école cette semaine, le lancement pendant les vacances une fois Meta débloqué.
 
+- 11 déc., soir : **header de l'accueil v5.1** (`shopify/liquid-perso/plush-hero.liquid`). Il est relu avec le skill `ux-that-sells` : bouton visible sans attendre le script, produit nommé, contraste ≥ 4,5:1, polices non bloquantes. Les maquettes attendent la validation de Yasser. **L'idée d'appli / SaaS est gelée** jusqu'aux 3 cases de `idees-outils.md` : test 1 mené jusqu'à J+5, 3 problèmes vécus notés, 10 vendeurs prêts à payer.
+
 ## Prochaines actions
 
 > ⚠️ **11 déc.** : la liste ci-dessous date du 11 nov. Les prochaines actions à jour sont dans « Point du 11 déc. », en haut de ce fichier.
