@@ -26,6 +26,8 @@ Le 11 déc., Yasser se dit « perdu ». Rien n'a bougé depuis le 2 déc. : aucu
 2. Lancer le test 1 pendant les vacances (dès le 21 déc.), avec les réglages de `../CLAUDE.md` §4, une fois le compte Meta de sa mère débloqué et le tracking revérifié. Raisons : il aura le temps de suivre J+1 à J+5, et les pubs coûtent en général moins cher après Noël.
 3. Prochaine action : Yasser envoie une capture de ce qui bloque chez Meta.
 
+**Plan B (11 déc.)** : une LLC américaine existe déjà, au nom de l'oncle de Yasser (collègue de sa mère). Conseil donné : garder le compte de la mère pour le test, et ne passer à la LLC que si Meta bloque ce compte pour de bon. Conditions : l'oncle fait la vérification lui-même et ajoute la mère comme admin (jamais de prêt d'identifiants) ; le nom légal de la LLC sur myplush.us ; un accord écrit (à qui est Plush, qui touche l'argent, qui paie les impôts, ce qui se passe si on arrête) ; un comptable belge pour les impôts (formulaire 5472 aux US, taxe Caïman en Belgique). Sur le papier, tout ce que la LLC encaisse appartient à l'oncle.
+
 **Questions ouvertes** :
 - La campagne a-t-elle tourné, même un peu ?
 - Qu'est-ce qui bloque chez Meta ?
