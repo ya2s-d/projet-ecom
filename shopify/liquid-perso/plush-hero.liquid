@@ -1,17 +1,12 @@
 {%- comment -%}
-  PLUSH — hero du haut de la page d'accueil (v4 : on achète directement depuis le hero).
+  PLUSH — hero du haut de la page d'accueil (v5 : le design de la vidéo + la structure des boutiques
+  qui convertissent : étoiles, 3 avantages, un bouton, une ligne de garanties).
 
   INSTALLATION
   1. Personnaliser > Accueil > Ajouter une section > « Liquid personnalisé ». Glisse-la tout en haut,
      juste sous le header du thème (le menu reste celui du thème).
   2. Colle tout ce code dans le champ.
   3. Dans les réglages de la section : marge supérieure 0 et marge inférieure 0.
-
-  CE QU'ELLE FAIT
-  - Haut : BETTER / WATER, le pommeau au centre, la phrase d'accroche.
-  - Bas : le choix du lot (variantes du produit, en direct depuis Shopify), le bouton
-    « Add to cart » avec le prix du lot choisi, la garantie, la livraison et tes moyens de paiement.
-  - Téléphone : quand le bouton sort de l'écran, une barre « Add to cart » reste en bas (sticky_bar).
 
   TA PHOTO (une fois) : Contenu > Fichiers > Importer assets/produit/detoures/cut-face.png,
   copie le lien https://cdn.shopify.com/... et colle-le dans product_image ci-dessous.
@@ -21,11 +16,9 @@
   - reviews_rating et reviews_count : tes chiffres, uniquement de vrais avis de vrais clients.
   - reviews_from_judgeme = true : la section lit la note Judge.me du produit toute seule.
     À activer seulement quand tous les avis Judge.me viennent de clients qui ont acheté Plush.
-  Le lien des étoiles va vers les avis de la page produit.
 
-  LES LOTS : variant_notes et variant_badges suivent l'ordre des variantes dans Shopify, séparés par « | ».
-  Les prix barrés viennent du « prix avant réduction » de chaque variante (show_compare_at).
-
+  LES AVANTAGES : ce qui est entre [ ] s'affiche en gras.
+  Le prix du bouton vient de Shopify, en direct (« From » parce que Solo et Duo n'ont pas le même prix).
   Textes : phrases vraies uniquement, zéro point d'exclamation, aucun faux compteur.
   animate = false : tout reste immobile.
 {%- endcomment -%}
@@ -37,28 +30,26 @@
   assign word_1 = 'Better'
   assign word_2 = 'Water'
   assign ghost = 'plush'
-  assign lead = 'Plush screws onto the shower you already have. Every drop goes through the filter first.'
 
   assign reviews_rating = ''
   assign reviews_count = ''
   assign reviews_from_judgeme = false
 
-  assign set_label = 'Choose your set'
-  assign details_label = 'See details'
-  assign variant_notes = '2 cartridges · 6 months|1 cartridge · 3 months'
-  assign variant_badges = 'Best value|'
-  assign show_compare_at = true
-  assign button = 'Add to cart'
-  assign trust_1 = '60-day money-back guarantee'
-  assign trust_2 = 'Free US shipping'
-  assign trust_3 = 'Installs without tools'
-  assign show_payment_icons = true
-  assign sticky_bar = true
-  assign sticky_title = 'Plush'
+  assign bullet_1 = '[Screws onto] the shower arm you already have'
+  assign bullet_2 = '[No tools, no plumber.] Done in a few minutes'
+  assign bullet_3 = '[New cartridge every 3 months,] swapped in seconds'
+
+  assign button = 'Shop Plush'
+  assign show_price = true
+
+  assign trust_1 = 'Free US shipping'
+  assign trust_2 = '60 days to try it'
+  assign trust_3 = 'No tools needed'
 
   assign c_bg = '#8A4524'
   assign c_glow = '#C27443'
   assign c_cream = '#F6F2ED'
+  assign c_button = '#FDF3E4'
   assign c_ink = '#2A1209'
   assign c_star = '#F2B544'
   assign animate = true
@@ -66,13 +57,16 @@
 
 {%- liquid
   assign p = all_products[product_handle]
-  assign has_p = false
   assign link = routes.all_products_collection_url
-  assign alt = 'Plush filtered shower head'
+  assign price_label = ''
   if p != blank and p.handle != blank
-    assign has_p = true
     assign link = p.url
-    assign current = p.selected_or_first_available_variant
+    assign price_money = p.price_min | money
+    if p.price_varies
+      assign price_label = 'from ' | append: price_money
+    else
+      assign price_label = price_money
+    endif
   endif
 
   assign img = product_image | strip
@@ -86,12 +80,9 @@
     assign img = p.featured_image | image_url: width: 1200
   endif
 
-  assign notes = variant_notes | split: '|'
-  assign badges = variant_badges | split: '|'
-
   assign r_rating = reviews_rating | strip
   assign r_count = reviews_count | strip | plus: 0
-  if reviews_from_judgeme and has_p
+  if reviews_from_judgeme and p != blank
     assign jm_count = p.metafields.reviews.rating_count.value | plus: 0
     if jm_count > 0
       assign r_rating = p.metafields.reviews.rating.value.rating | round: 1
@@ -103,9 +94,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<section class="plush-hero{% unless animate %} ph-still{% endunless %}" style="--ph-bg:{{ c_bg }};--ph-glow:{{ c_glow }};--ph-cream:{{ c_cream }};--ph-ink:{{ c_ink }};--ph-star:{{ c_star }};">
+<section class="plush-hero{% unless animate %} ph-still{% endunless %}" style="--ph-bg:{{ c_bg }};--ph-glow:{{ c_glow }};--ph-cream:{{ c_cream }};--ph-button:{{ c_button }};--ph-ink:{{ c_ink }};--ph-star:{{ c_star }};">
   <div class="ph-card">
     <div class="ph-stage">
       <div class="ph-ghost" aria-hidden="true"><span>{{ ghost | escape }}</span><span>{{ ghost | escape }}</span></div>
@@ -113,7 +104,7 @@
       {%- if r_count > 0 -%}
         <a class="ph-rating" href="{{ link }}#judgeme_product_reviews">
           <span class="ph-stars" style="--ph-pct:{{ r_pct }}%;" role="img" aria-label="Rated {{ r_rating }} out of 5"></span>
-          <span><b>{{ r_rating }}</b> · {{ r_count }} {% if r_count == 1 %}review{% else %}reviews{% endif %}</span>
+          <span><b>{{ r_rating }}/5</b> ({{ r_count }} {% if r_count == 1 %}review{% else %}reviews{% endif %})</span>
         </a>
       {%- endif -%}
 
@@ -130,110 +121,56 @@
         {%- endif -%}
       </a>
 
-      {%- if lead != blank -%}<p class="ph-lead">{{ lead | escape }}</p>{%- endif -%}
+      {%- capture ph_tick -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>{%- endcapture -%}
+      <ul class="ph-bullets">
+        {%- for b in (1..3) -%}
+          {%- liquid
+            case b
+              when 1
+                assign txt = bullet_1
+              when 2
+                assign txt = bullet_2
+              else
+                assign txt = bullet_3
+            endcase
+          -%}
+          {%- if txt != blank -%}<li>{{ ph_tick }}<span>{{ txt | escape | replace: '[', '<b>' | replace: ']', '</b>' }}</span></li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
     </div>
 
-    {%- capture ph_check -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>{%- endcapture -%}
-
-    <div class="ph-dock">
-      {%- if has_p -%}
-        <form class="ph-form" id="ph-form-{{ section.id }}" method="post" action="{{ routes.cart_add_url }}" accept-charset="UTF-8">
-          <input type="hidden" name="form_type" value="product">
-          <input type="hidden" name="quantity" value="1">
-          <div class="ph-pick">
-            {%- if p.has_only_default_variant -%}
-              <input type="hidden" name="id" value="{{ current.id }}">
-            {%- else -%}
-              <div class="ph-pick-head"><span>{{ set_label | escape }}</span><a href="{{ link }}">{{ details_label | escape }}</a></div>
-              <div class="ph-opts">
-                {%- for v in p.variants -%}
-                  {%- liquid
-                    assign i = forloop.index0
-                    assign note = notes[i] | strip
-                    assign badge = badges[i] | strip
-                  -%}
-                  <label class="ph-opt">
-                    <input type="radio" name="id" value="{{ v.id }}" data-price="{{ v.price | money }}"{% if v.id == current.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
-                    {%- if badge != blank -%}<span class="ph-opt-badge">{{ badge | escape }}</span>{%- endif -%}
-                    <span class="ph-opt-name">{{ v.title | escape }}</span>
-                    {%- if note != blank -%}<span class="ph-opt-note">{{ note | escape }}</span>{%- endif -%}
-                    <span class="ph-opt-price">{{ v.price | money }}{% if show_compare_at and v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span>
-                  </label>
-                {%- endfor -%}
-              </div>
-            {%- endif -%}
-          </div>
-          <div class="ph-buy">
-            <button class="ph-add" type="submit" name="add"{% unless current.available %} disabled{% endunless %}>{{ button | escape }}<span class="ph-add-sep" aria-hidden="true"></span><span data-ph-price>{{ current.price | money }}</span></button>
-            <ul class="ph-trust">
-              {%- if trust_1 != blank -%}<li>{{ ph_check }}{{ trust_1 | escape }}</li>{%- endif -%}
-              {%- if trust_2 != blank -%}<li>{{ ph_check }}{{ trust_2 | escape }}</li>{%- endif -%}
-              {%- if trust_3 != blank -%}<li>{{ ph_check }}{{ trust_3 | escape }}</li>{%- endif -%}
-            </ul>
-            {%- if show_payment_icons -%}
-              <ul class="ph-pay" aria-label="Payment methods">
-                {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
-              </ul>
-            {%- endif -%}
-          </div>
-        </form>
-      {%- else -%}
-        <div class="ph-buy"><a class="ph-add" href="{{ link }}">Shop Plush</a></div>
-      {%- endif -%}
+    <div class="ph-bottom">
+      <a class="ph-btn" href="{{ link }}">
+        <span>{{ button | escape }}{% if show_price and price_label != blank %} <span class="ph-btn-price">— {{ price_label }}</span>{% endif %}</span>
+        <span class="ph-btn-arrow" aria-hidden="true">→</span>
+      </a>
+      <ul class="ph-trust">
+        {%- if trust_1 != blank -%}<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>{{ trust_1 | escape }}</li>{%- endif -%}
+        {%- if trust_2 != blank -%}<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>{{ trust_2 | escape }}</li>{%- endif -%}
+        {%- if trust_3 != blank -%}<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>{{ trust_3 | escape }}</li>{%- endif -%}
+      </ul>
     </div>
   </div>
-
-  {%- if sticky_bar and has_p -%}
-    <div class="ph-sticky" aria-hidden="true">
-      {%- if img != blank -%}<img src="{{ img }}" alt="" width="1200" height="960">{%- endif -%}
-      <span class="ph-sticky-txt"><b>{{ sticky_title | escape }}</b><span data-ph-price>{{ current.price | money }}</span></span>
-      <button class="ph-sticky-btn" type="submit" form="ph-form-{{ section.id }}" name="add" tabindex="-1"{% unless current.available %} disabled{% endunless %}>{{ button | escape }}</button>
-    </div>
-  {%- endif -%}
 </section>
 <script>
   (function () {
     var s = document.currentScript && document.currentScript.previousElementSibling;
     if (!s || !s.classList.contains('plush-hero')) return;
     requestAnimationFrame(function () { s.classList.add('is-in'); });
-
-    var form = s.querySelector('.ph-form');
-    if (form) form.addEventListener('change', function (e) {
-      if (e.target.name !== 'id' || !e.target.getAttribute('data-price')) return;
-      s.querySelectorAll('[data-ph-price]').forEach(function (o) { o.textContent = e.target.getAttribute('data-price'); });
-    });
-
-    var add = s.querySelector('.ph-add'), bar = s.querySelector('.ph-sticky');
-    if (add && bar) {
-      var btn = bar.querySelector('button'), ticking = false;
-      var check = function () {
-        ticking = false;
-        var on = add.getBoundingClientRect().bottom < 0;
-        if (on === bar.classList.contains('is-on')) return;
-        bar.classList.toggle('is-on', on);
-        bar.setAttribute('aria-hidden', on ? 'false' : 'true');
-        if (btn) btn.tabIndex = on ? 0 : -1;
-      };
-      window.addEventListener('scroll', function () {
-        if (!ticking) { ticking = true; requestAnimationFrame(check); }
-      }, { passive: true });
-      check();
-    }
-
     if (s.classList.contains('ph-still')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    var stage = s.querySelector('.ph-stage'), raf = 0;
-    stage.addEventListener('pointermove', function (e) {
+    var raf = 0;
+    s.addEventListener('pointermove', function (e) {
       if (raf) return;
       raf = requestAnimationFrame(function () {
         raf = 0;
-        var r = stage.getBoundingClientRect();
+        var r = s.getBoundingClientRect();
         s.style.setProperty('--ph-mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
         s.style.setProperty('--ph-my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
       });
     });
-    stage.addEventListener('pointerleave', function () {
+    s.addEventListener('pointerleave', function () {
       s.style.setProperty('--ph-mx', 0);
       s.style.setProperty('--ph-my', 0);
     });
@@ -243,21 +180,21 @@
 <style>
   .plush-hero{--ph-mx:0;--ph-my:0;padding:14px;background:var(--ph-cream);font-family:'Poppins',sans-serif;-webkit-font-smoothing:antialiased}
   .plush-hero *{box-sizing:border-box}
-  .plush-hero p,.plush-hero ul{margin:0}
-  .plush-hero ul{list-style:none;padding:0}
-  .plush-hero .ph-card{container-type:inline-size;position:relative;max-width:1400px;margin:0 auto;border-radius:clamp(22px,3vw,40px);overflow:hidden;color:var(--ph-cream);background:radial-gradient(62% 75% at 52% 34%,var(--ph-glow) 0%,var(--ph-bg) 72%)}
+  .plush-hero ul{list-style:none;margin:0;padding:0}
+  .plush-hero li{margin:0}
+  .plush-hero .ph-card{container-type:inline-size;position:relative;max-width:1400px;margin:0 auto;border-radius:clamp(22px,3vw,40px);overflow:hidden;color:var(--ph-cream);background:radial-gradient(62% 75% at 52% 36%,var(--ph-glow) 0%,var(--ph-bg) 72%)}
 
-  /* ---------- Haut (PC) ---------- */
-  .plush-hero .ph-stage{position:relative;height:31cqi;max-height:450px;min-height:380px}
+  /* ---------- PC ---------- */
+  .plush-hero .ph-stage{position:relative;height:32cqi;max-height:460px;min-height:390px}
   .plush-hero .ph-ghost{position:absolute;inset:0;pointer-events:none;user-select:none;font-family:'League Spartan',sans-serif;font-weight:800;text-transform:uppercase;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(246,242,237,.12);transform:translate(calc(var(--ph-mx) * -14px),calc(var(--ph-my) * -10px));transition:transform .4s ease-out}
   .plush-hero .ph-ghost span{position:absolute;font-size:22cqi;letter-spacing:-.04em;white-space:nowrap}
   .plush-hero .ph-ghost span:first-child{left:14cqi;top:1.5cqi}
-  .plush-hero .ph-ghost span:last-child{right:-4cqi;top:17cqi}
+  .plush-hero .ph-ghost span:last-child{right:-4cqi;top:18cqi}
 
-  .plush-hero .ph-rating{position:absolute;left:4.5cqi;top:3cqi;z-index:3;display:inline-flex;align-items:center;gap:10px;color:var(--ph-cream);font-size:14px;line-height:1;text-decoration:none}
+  .plush-hero .ph-rating{position:absolute;left:4.5cqi;top:3cqi;z-index:3;display:inline-flex;align-items:center;gap:10px;color:var(--ph-cream);font-size:15px;line-height:1;text-decoration:none}
   .plush-hero .ph-rating b{font-weight:600}
-  .plush-hero .ph-stars{display:block;width:100px;height:18px;background:linear-gradient(90deg,var(--ph-star) var(--ph-pct),rgba(246,242,237,.3) var(--ph-pct));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z'/%3E%3C/svg%3E") 0 0/20% 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z'/%3E%3C/svg%3E") 0 0/20% 100% repeat-x}
-  .plush-hero .ph-rating:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+  .plush-hero .ph-rating span:last-child{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  .plush-hero .ph-stars{display:block;width:104px;height:19px;background:linear-gradient(90deg,var(--ph-star) var(--ph-pct),rgba(246,242,237,.3) var(--ph-pct));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z'/%3E%3C/svg%3E") 0 0/20% 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z'/%3E%3C/svg%3E") 0 0/20% 100% repeat-x}
 
   .plush-hero .ph-words{position:absolute;inset:0;margin:0;font:inherit;pointer-events:none}
   .plush-hero .ph-w{position:absolute;display:block;font-family:'League Spartan',sans-serif;font-weight:800;text-transform:uppercase;font-size:12cqi;line-height:.82;letter-spacing:-.045em;color:var(--ph-cream);white-space:nowrap}
@@ -268,91 +205,54 @@
   .plush-hero .ph-img{display:block;width:100%;height:auto;filter:drop-shadow(0 3cqi 2.6cqi rgba(40,15,5,.42));animation:ph-float 7s ease-in-out infinite}
   .plush-hero .ph-placeholder{display:flex;align-items:center;justify-content:center;aspect-ratio:5/4;border:2px dashed rgba(246,242,237,.6);border-radius:24px;padding:20px;text-align:center;font-size:14px;color:var(--ph-cream)}
 
-  .plush-hero .ph-lead{position:absolute;left:4.5cqi;top:19.5cqi;z-index:3;width:min(28cqi,390px);font-size:clamp(15px,1.2cqi,17px);line-height:1.55;color:var(--ph-cream);opacity:.9;text-wrap:pretty}
+  .plush-hero .ph-bullets{position:absolute;left:4.5cqi;top:19.5cqi;z-index:3;width:min(30cqi,420px);display:flex;flex-direction:column;gap:clamp(10px,1cqi,14px)}
+  .plush-hero .ph-bullets li{display:flex;align-items:flex-start;gap:10px;font-size:clamp(14px,1.15cqi,16px);line-height:1.45;color:var(--ph-cream);text-wrap:pretty}
+  .plush-hero .ph-bullets b{font-weight:600}
+  .plush-hero .ph-bullets svg{width:20px;height:20px;flex:none;margin-top:1px;color:var(--ph-star)}
 
-  /* ---------- Bas : le choix du lot et le bouton ---------- */
-  .plush-hero .ph-dock{position:relative;z-index:4;margin:0 clamp(10px,1.6cqi,22px) clamp(10px,1.6cqi,22px);padding:clamp(16px,1.8cqi,26px);border-radius:clamp(18px,2cqi,28px);background:var(--ph-cream);color:var(--ph-ink);box-shadow:0 30px 60px -34px rgba(30,10,2,.6)}
-  .plush-hero .ph-form{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(16px,2.2cqi,34px);align-items:center}
-  .plush-hero .ph-pick-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-  .plush-hero .ph-pick-head a{color:inherit;font-weight:500;letter-spacing:0;text-transform:none;opacity:.7;text-decoration:underline;text-underline-offset:3px}
-  .plush-hero .ph-pick-head a:hover{opacity:1}
-  .plush-hero .ph-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .plush-hero .ph-opt{position:relative;display:flex;flex-direction:column;gap:3px;min-height:100%;padding:16px 16px 14px 46px;border:1.5px solid rgba(42,18,9,.16);border-radius:14px;background:#fff;cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease}
-  .plush-hero .ph-opt::before{content:"";box-sizing:border-box;position:absolute;left:16px;top:17px;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(42,18,9,.35);background:#fff;transition:border .15s ease}
-  .plush-hero .ph-opt:hover{border-color:rgba(42,18,9,.4)}
-  .plush-hero .ph-opt:has(input:checked){border-color:var(--ph-ink);box-shadow:inset 0 0 0 1px var(--ph-ink)}
-  .plush-hero .ph-opt:has(input:checked)::before{border:5.5px solid var(--ph-ink)}
-  .plush-hero .ph-opt:has(input:disabled){opacity:.45;cursor:not-allowed}
-  .plush-hero .ph-opt:has(input:focus-visible){outline:2px solid var(--ph-ink);outline-offset:3px}
-  .plush-hero .ph-opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-  .plush-hero .ph-opt-badge{position:absolute;top:-10px;right:12px;padding:4px 10px;border-radius:999px;background:var(--ph-bg);color:var(--ph-cream);font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
-  .plush-hero .ph-opt-name{font-size:15px;font-weight:600;line-height:1.3}
-  .plush-hero .ph-opt-note{font-size:13px;line-height:1.35;opacity:.65}
-  .plush-hero .ph-opt-price{margin-top:6px;font-size:17px;font-weight:600;line-height:1.2}
-  .plush-hero .ph-opt-price s{margin-left:6px;font-size:13px;font-weight:400;opacity:.5}
+  .plush-hero .ph-bottom{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,1.4cqi,20px);padding:clamp(8px,1cqi,16px) 24px clamp(26px,3cqi,42px)}
+  .plush-hero .ph-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:min(100%,520px);min-height:64px;padding:0 36px;border:2px solid var(--ph-ink);border-radius:999px;background:var(--ph-button);color:var(--ph-ink);box-shadow:0 5px 0 var(--ph-ink);font-size:clamp(17px,1.4cqi,20px);font-weight:700;letter-spacing:.005em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background-color .2s ease}
+  .plush-hero .ph-btn-price{font-weight:500}
+  .plush-hero .ph-btn-arrow{font-size:1.15em;line-height:1;transition:transform .2s ease}
+  .plush-hero .ph-btn:hover{background:#fff;color:var(--ph-ink)}
+  .plush-hero .ph-btn:hover .ph-btn-arrow{transform:translateX(4px)}
+  .plush-hero .ph-btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ph-ink)}
+  .plush-hero .ph-btn:focus-visible{outline:2px solid var(--ph-cream);outline-offset:6px}
 
-  .plush-hero .ph-buy{display:flex;flex-direction:column;gap:12px}
-  .plush-hero .ph-add{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:62px;padding:0 24px;border:0;border-radius:14px;background:var(--ph-ink);color:var(--ph-cream);font-family:'Poppins',sans-serif;font-size:17px;font-weight:600;letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background-color .2s ease,transform .15s ease}
-  .plush-hero .ph-add-sep{width:1px;height:20px;background:rgba(246,242,237,.35)}
-  .plush-hero .ph-add:hover{background:var(--ph-bg);color:var(--ph-cream)}
-  .plush-hero .ph-add:active{transform:scale(.98)}
-  .plush-hero .ph-add:disabled{opacity:.5;cursor:not-allowed}
-  .plush-hero .ph-add:focus-visible{outline:2px solid var(--ph-ink);outline-offset:3px}
-  .plush-hero .ph-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:13px;line-height:1.35}
-  .plush-hero .ph-trust li{display:inline-flex;align-items:center;gap:6px;margin:0}
-  .plush-hero .ph-trust svg{width:15px;height:15px;flex:none;color:var(--ph-bg)}
-  .plush-hero .ph-pay{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-  .plush-hero .ph-pay li{margin:0;line-height:0}
-  .plush-hero .ph-pay svg{width:38px;height:24px}
-
-  /* ---------- Barre du bas (téléphone) ---------- */
-  .plush-hero .ph-sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--ph-cream);color:var(--ph-ink);box-shadow:0 -12px 30px -14px rgba(30,10,2,.45);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-  .plush-hero .ph-sticky.is-on{transform:none}
-  .plush-hero .ph-sticky img{width:52px;height:auto;flex:none}
-  .plush-hero .ph-sticky-txt{display:flex;flex-direction:column;flex:1;min-width:0;font-size:14px;line-height:1.3}
-  .plush-hero .ph-sticky-txt b{font-weight:600}
-  .plush-hero .ph-sticky-btn{flex:none;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--ph-ink);color:var(--ph-cream);font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;cursor:pointer}
-  @media (min-width:750px){.plush-hero .ph-sticky{display:none}}
+  .plush-hero .ph-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px}
+  .plush-hero .ph-trust li{display:inline-flex;align-items:center;gap:8px;font-size:clamp(13px,1.05cqi,15px);line-height:1.3;color:var(--ph-cream)}
+  .plush-hero .ph-trust svg{width:22px;height:22px;flex:none}
 
   /* ---------- Entrée ---------- */
-  .plush-hero .ph-w1,.plush-hero .ph-w2,.plush-hero .ph-ghost span,.plush-hero .ph-img,.plush-hero .ph-lead,.plush-hero .ph-rating,.plush-hero .ph-dock{opacity:0;transition-property:opacity,translate,scale;transition-duration:.9s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+  .plush-hero .ph-w1,.plush-hero .ph-w2,.plush-hero .ph-ghost span,.plush-hero .ph-img,.plush-hero .ph-rating,.plush-hero .ph-bullets,.plush-hero .ph-bottom{opacity:0;transition-property:opacity,translate,scale;transition-duration:.9s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
   .plush-hero .ph-w1{translate:-5cqi 0}
   .plush-hero .ph-w2{translate:5cqi 0;transition-delay:.1s}
   .plush-hero .ph-ghost span{transition-delay:.3s}
   .plush-hero .ph-img{scale:.86;translate:0 -2cqi;transition-delay:.18s}
-  .plush-hero .ph-lead,.plush-hero .ph-rating{translate:0 10px;transition-delay:.35s}
-  .plush-hero .ph-dock{translate:0 24px;transition-delay:.3s}
-  .plush-hero.is-in .ph-w1,.plush-hero.is-in .ph-w2,.plush-hero.is-in .ph-ghost span,.plush-hero.is-in .ph-img,.plush-hero.is-in .ph-lead,.plush-hero.is-in .ph-rating,.plush-hero.is-in .ph-dock{opacity:1;translate:0 0;scale:1}
+  .plush-hero .ph-rating,.plush-hero .ph-bullets{translate:0 10px;transition-delay:.35s}
+  .plush-hero .ph-bottom{translate:0 16px;transition-delay:.45s}
+  .plush-hero.is-in .ph-w1,.plush-hero.is-in .ph-w2,.plush-hero.is-in .ph-ghost span,.plush-hero.is-in .ph-img,.plush-hero.is-in .ph-rating,.plush-hero.is-in .ph-bullets,.plush-hero.is-in .ph-bottom{opacity:1;translate:0 0;scale:1}
   @keyframes ph-float{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-1.2cqi) rotate(2.5deg)}}
 
   /* ---------- Téléphone ---------- */
   @container (max-width:720px){
-    .plush-hero .ph-stage{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column;padding:5cqi 0 5cqi}
+    .plush-hero .ph-stage{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column;padding:6cqi 0 0}
     .plush-hero .ph-ghost span{font-size:38cqi}
-    .plush-hero .ph-ghost span:first-child{left:-6cqi;top:22cqi}
-    .plush-hero .ph-ghost span:last-child{right:-12cqi;top:58cqi}
-    .plush-hero .ph-rating{order:0;position:relative;left:auto;top:auto;align-self:flex-start;margin:0 0 3cqi 5cqi;font-size:13px}
-    .plush-hero .ph-stars{width:86px;height:15px}
+    .plush-hero .ph-ghost span:first-child{left:-6cqi;top:24cqi}
+    .plush-hero .ph-ghost span:last-child{right:-12cqi;top:62cqi}
+    .plush-hero .ph-rating{order:0;position:relative;left:auto;top:auto;align-self:flex-start;margin:0 0 3.5cqi 5.5cqi;font-size:13px}
+    .plush-hero .ph-stars{width:86px;height:16px}
     .plush-hero .ph-words{display:contents}
     .plush-hero .ph-w{position:relative;font-size:21cqi}
     .plush-hero .ph-w1{order:1;left:auto;top:auto;align-self:flex-start;margin-left:5cqi}
-    .plush-hero .ph-prod{order:2;position:relative;left:auto;top:auto;translate:none;align-self:center;width:56cqi;max-width:none;margin:-6cqi 0 -8cqi}
+    .plush-hero .ph-prod{order:2;position:relative;left:auto;top:auto;translate:none;align-self:center;width:60cqi;max-width:none;margin:-6cqi 0 -8cqi}
     .plush-hero .ph-w2{order:3;right:auto;top:auto;align-self:flex-end;margin-right:5cqi}
-    .plush-hero .ph-lead{display:none}
-    .plush-hero .ph-dock{margin:0 2.5cqi 2.5cqi;padding:14px}
-    .plush-hero .ph-form{grid-template-columns:1fr;gap:14px}
-    .plush-hero .ph-pick-head{margin-bottom:8px;font-size:11.5px}
-    .plush-hero .ph-opts{grid-template-columns:1fr;gap:8px}
-    .plush-hero .ph-opt{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;padding:11px 14px 11px 42px}
-    .plush-hero .ph-opt::before{left:14px;top:50%;margin-top:-9px}
-    .plush-hero .ph-opt-badge{top:-9px;padding:3px 9px;font-size:10px}
-    .plush-hero .ph-opt-name,.plush-hero .ph-opt-note{grid-column:1}
-    .plush-hero .ph-opt-name{font-size:14.5px}
-    .plush-hero .ph-opt-note{font-size:12.5px}
-    .plush-hero .ph-opt-price{grid-column:2;grid-row:1 / span 2;margin:0;font-size:16px;text-align:right}
-    .plush-hero .ph-opt-price s{display:block;margin:1px 0 0;font-size:12px}
-    .plush-hero .ph-add{min-height:56px}
-    .plush-hero .ph-trust{gap:6px 14px;font-size:12.5px}
+    .plush-hero .ph-bullets{order:4;position:relative;left:auto;top:auto;width:auto;margin:6cqi 5.5cqi 0;gap:9px}
+    .plush-hero .ph-bullets li{font-size:14.5px}
+    .plush-hero .ph-bottom{padding:6cqi 5.5cqi 7cqi;gap:16px}
+    .plush-hero .ph-btn{width:100%;min-width:0;min-height:58px;padding:0 20px;font-size:16.5px}
+    .plush-hero .ph-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+    .plush-hero .ph-trust li{flex-direction:column;gap:6px;text-align:center;font-size:12px}
   }
 
   .plush-hero.ph-still .ph-img{animation:none}
