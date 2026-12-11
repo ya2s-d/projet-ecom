@@ -4,7 +4,34 @@
 > compaction ou dans une nouvelle session. Mémoire générale du projet : `../CLAUDE.md` (on garde UNE seule
 > mémoire : le `CLAUDE.md` de fin de mission sera fusionné dans celui de la racine du dépôt, pas dupliqué).
 
-**Démarrée le** 9 nov. 2026 · **Statut (19 nov.)** : créas du test 1 produites (`visuels/test1/`) · lancement programmé **ven. 20 nov. 6h Bruxelles** · ⚠️ réglages du 19 nov. corrigés (voir journal du 19 nov.) · `../CLAUDE.md` réécrit le 19 nov. : l'état réel et les bons réglages ads y sont en tête
+**Démarrée le** 9 nov. 2026 · **Statut (11 déc.)** : ⚠️ **le test 1 n'a pas été lancé** (voir « Point du 11 déc. » juste en dessous) · créas prêtes (`visuels/test1/`) · réglages ads : `../CLAUDE.md` §4 et §5
+
+## Point du 11 déc. 2026 — où on en est (à lire en premier)
+
+Le 11 déc., Yasser se dit « perdu ». Rien n'a bougé depuis le 2 déc. : aucun commit, aucune autre session, QG pas mis à jour.
+
+**Le test 1 n'a pas été lancé.** C'est déduit des données, **à faire confirmer par Yasser** :
+- Shopify : 0 vraie commande. La #1001 (0,99 $, 20 nov.) et la #1002 (0 $, 2 déc. à 1h34, heure de Bruxelles) sont des achats tests ;
+- QG : « Programmer la campagne pour mer. 6h00 », « Vérifier que les 2 ensembles diffusent » et les étapes J+1, J+3 et J+5 ne sont pas cochées ;
+- cause probable : les blocages Meta après les profils « Plush US » des 1er-2 déc. (`../CLAUDE.md` §4).
+
+**Ce qui est prêt** : la boutique ; l'achat test du 2 déc. ; 20 images pour l'ensemble A (choisies le 1er déc.) et 10 vidéos pour l'ensemble B (2 déc.) ; « Black Friday price » remplacé sur les visuels (2 déc.).
+
+**Budget** : si aucune pub n'a tourné, le budget du test (750-900 € HT) et la réserve de 396 € sont intacts.
+
+**Noël** : « Order by Dec 4 » est passé. Plus aucune promesse de livraison avant Noël.
+
+**Plan proposé à Yasser le 11 déc. (pas encore validé)** :
+1. Semaine du 14 déc. : l'école d'abord. Lun. 14 : oral d'anglais (The Help) ; mar. 15 : interro séquence 3 ; ven. 18 : bulletins et rencontre parents. Plush en pause, sauf le diagnostic Meta.
+2. Lancer le test 1 pendant les vacances (dès le 21 déc.), avec les réglages de `../CLAUDE.md` §4, une fois le compte Meta de sa mère débloqué et le tracking revérifié. Raisons : il aura le temps de suivre J+1 à J+5, et les pubs coûtent en général moins cher après Noël.
+3. Prochaine action : Yasser envoie une capture de ce qui bloque chez Meta.
+
+**Questions ouvertes** :
+- La campagne a-t-elle tourné, même un peu ?
+- Qu'est-ce qui bloque chez Meta ?
+- Le QG est à nettoyer : tâches Plush datées du 1er au 7 déc., interros de début décembre encore « à faire », objectifs à 0. Proposé à Yasser, pas encore fait.
+
+**Tokens** : Yasser ouvre une nouvelle session le 11 déc. pour consommer moins. La session « Mission Plush Intel » (10 nov. - 11 déc.) valait ~454 € au prix de l'API.
 
 ## Calendrier qui commande tout
 
@@ -154,7 +181,11 @@ L'API officielle `ads_archive` ne couvre les pubs commerciales que si elles sont
 
 - 19 nov., soir : **Yasser précise le budget** : 150 €/jour pendant **5 à 6 jours**, rien de plus. Pas de plafond à 480 €. Plafond de campagne : 900 €. L'après-test (couper, garder, CBO de scaling, nouveau test) sera décidé à J+5 sur l'export, avec la grille déjà écrite (`CLAUDE.md` §5, matrice §5.2).
 
+- 11 déc. : point de situation, voir « Point du 11 déc. » en haut. Le test 1 n'a pas été lancé. Plan proposé : l'école cette semaine, le lancement pendant les vacances une fois Meta débloqué.
+
 ## Prochaines actions
+
+> ⚠️ **11 déc.** : la liste ci-dessous date du 11 nov. Les prochaines actions à jour sont dans « Point du 11 déc. », en haut de ce fichier.
 
 0 ter. **11 nov. — 2e document : « Verification of Compliance » GTS** (`01_produit/preuves/fournisseur-certificat-GTS-CE.webp`). Fabricant : **Shenzhen Calux Purification Tech Co., Ltd** · produit « Shower head », modèles **CL-SH5 à CL-SH10** · norme **EN 12902:2004** · rapport n° **TCGD24050857646** · émis le 10 mai 2024, valable jusqu'au 9 mai 2029 · autorise le marquage **CE**. Lecture : c'est une attestation de conformité européenne, **pas un résultat de filtration du chlore** ; le CE ne vaut rien aux US. À faire : confirmer le n° de modèle de Plush (dans la liste ?) et demander le **rapport complet** TCGD24050857646.
 0 bis. **11 nov. — « certificat » de l'usine lu** (`01_produit/preuves/fournisseur-labo-CNAS.jpg`) : c'est une page marketing Alibaba qui montre que **l'usine a un laboratoire accrédité CNAS** (accréditation chinoise des labos), avec les normes chinoises QB/T 4143-2010, QB/T 4144-2010 et GB/T 5750-2006. **Ce n'est pas un rapport de test du produit** : aucun modèle, aucun résultat, aucun % de chlore, aucune condition (débit, température, volume). Conséquence : toujours **aucun chiffre** ni « lab-tested » / « certified » dans les pubs. À demander au fournisseur : le rapport de test de CE modèle (n° de rapport, labo, date, % de chlore réduit, conditions), idéalement un labo tiers (SGS, Intertek) ou NSF/ANSI 177.

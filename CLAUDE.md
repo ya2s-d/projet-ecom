@@ -2,6 +2,7 @@
 
 > Ce fichier se charge automatiquement dans toute session Claude ouverte sur ce dossier. **À lire en entier avant de répondre.**
 > Dernière mise à jour : **19 novembre 2026** (réécrit pour remettre l'état réel en tête).
+> ⚠️ **11 déc. 2026 : le test 1 n'a pas été lancé.** L'état réel et le plan proposé sont dans `plush-intel/PLAN.md` (« Point du 11 déc. »). Ils priment sur les dates des §4 et §8.
 >
 > **Ordre de lecture.**
 > 1. Ce fichier.
