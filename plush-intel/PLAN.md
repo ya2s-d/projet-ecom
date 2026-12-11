@@ -28,7 +28,25 @@ Le 11 déc., Yasser se dit « perdu ». Rien n'a bougé depuis le 2 déc. : aucu
 
 **LLC de l'oncle (11 déc.)** : une LLC américaine existe déjà, au nom de l'oncle de Yasser (collègue de sa mère). Claude conseillait de garder le compte de la mère pour le test ; **Yasser choisit la LLC, pour avoir directement un portefeuille Meta vérifié**. Étapes : 1) l'oncle envoie les statuts (Articles of Organization), la lettre EIN (CP 575 ou 147C) et une preuve d'adresse au nom de la LLC ; 2) nom légal et adresse de la LLC sur myplush.us (mentions légales) ; 3) l'oncle crée le portefeuille avec son vrai profil et lance la vérification de l'entreprise ; 4) une fois vérifié, il ajoute la mère comme admin, puis compte pub, pixel, Page. Les admins restent de vrais profils. Conditions : l'oncle fait la vérification lui-même et ajoute la mère comme admin (jamais de prêt d'identifiants) ; le nom légal de la LLC sur myplush.us ; un accord écrit (à qui est Plush, qui touche l'argent, qui paie les impôts, ce qui se passe si on arrête) ; un comptable belge pour les impôts (formulaire 5472 aux US, taxe Caïman en Belgique). Sur le papier, tout ce que la LLC encaisse appartient à l'oncle.
 
+**Suite du 11 déc. (soir)** :
+- **Shopify** : forfait **Advanced** (vérifié par l'API). La promo « 3 mois à 1 € » se termine bientôt, ensuite ~384 €/mois HT (prix publics, à vérifier). Yasser voulait recréer la boutique pour ravoir la promo. **Conseil de Claude : ne pas migrer, passer en Basic (~36 €/mois HT)**. Ça économise ~350 €/mois en 5 minutes ; la migration ne gagne que ~100 € de plus et oblige à tout refaire (paiements, domaine, traductions, emails, pages, PLUSHFAM, apps). Pas encore confirmé par Yasser.
+- **Email pro** : info@myplush.us acheté (~22 €). L'email de la boutique est encore info.tryplush@gmail.com : à changer dans Paramètres → Général.
+- **Abonnements vus** : Higgsfield forfait Plus avec 0,09 crédit restant (conseil : couper le renouvellement jusqu'à la prochaine production) ; Krea gratuit. Apps Shopify, Trendtrack et forfait Claude : pas visibles, à demander.
+- **Organique Instagram : des vidéos « codées »** (animations HTML/JS rendues en MP4 9:16, comme les tendances « Everyone in my town played GTA 6 except me » ou « un mec qui parle à Claude »). Claude les fabrique dans le conteneur : Playwright, ffmpeg (libx264) et Node 22 sont présents (vérifié). Elles utilisent les 4 photos détourées de `assets/produit/detoures/` et les plans filmés par Yasser, donc 0 € de crédits.
+  - Connecteur proposé : **Windsor.ai for Social Media** (publication et stats). Il ne voit que le compte de Yasser, pas les tendances. Les tendances viennent de son fil : 2-3 captures par exemple, plus ce qu'on entend ou ce qu'on lit. La tendance GTA 6 est trop récente pour Claude : attendre son exemple.
+  - Les sons tendance s'ajoutent à la main dans l'appli Insta. Le compte Insta doit être professionnel ; si une connexion Facebook est demandée, c'est le profil de la mère seulement.
+  - Formats autorisés : « this is a shower head from 1998 », le coût réel sur 12 mois, le rapport public sur l'eau (CCR) d'une ville US, l'installation filmée avec un chrono. Les règles §6 et §7 de CLAUDE.md s'appliquent. « Parler à Claude » = une vraie conversation.
+  - Rythme : une session par semaine pour préparer la semaine et lire les stats.
+- **Ordre proposé** :
+  1. Le 11 au soir : Basic, l'email, Higgsfield sans renouvellement.
+  2. 12-18 déc. : pause (Pizza Hut, oral The Help le lun. 14, interro le mar. 15).
+  3. Docs de l'oncle reçus : BM vérifié.
+  4. Vacances, dès le 21 : petits problèmes de la fiche, puis les vidéos.
+  5. BM prêt : test 1 avec les réglages du §4.
+
 **Questions ouvertes** :
+- Il reste combien pour le test (il faut ~1 000 € débités) ?
+- Quel est le plugin Insta trouvé par Yasser ? Shopify est-il passé en Basic ?
 - La campagne a-t-elle tourné, même un peu ?
 - Qu'est-ce qui bloque chez Meta ?
 - Le QG est à nettoyer : tâches Plush datées du 1er au 7 déc., interros de début décembre encore « à faire », objectifs à 0. Proposé à Yasser, pas encore fait.
