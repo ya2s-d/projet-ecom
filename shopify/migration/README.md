@@ -9,17 +9,17 @@
 
 | Élément | Nouvelle boutique | État |
 |---|---|---|
-| Fichiers | Les 102 images de Yasser + 8 vidéos + `avis_plush.txt`, tous présents. 51 « .png » sont devenus « .jpg » : ce sont des JPEG, Shopify a corrigé l'extension. Ajoutés : `cut-face.png` (hero) et les 4 icônes `.webp` | ✓ · **51 doublons à supprimer** (créés par Claude à la 2e importation), après le oui de Yasser |
+| Fichiers | Les 102 images de Yasser + 8 vidéos + `avis_plush.txt`, tous présents. 51 « .png » sont devenus « .jpg » : ce sont des JPEG, Shopify a corrigé l'extension. Ajoutés : `cut-face.png` (hero) et les 4 icônes `.webp` | ✓ · les 51 doublons créés par Claude ont été supprimés (oui de Yasser) |
 | 3 produits | Mêmes handles, prix, prix barrés, variantes (Duo en 1er), SKU, catégorie, `seo.hidden`, modèle `cardridge`, 7 photos du pommeau dans l'ordre, la photo de la cartouche | ✓ |
 | Canaux | Pommeau : Boutique en ligne, Point de vente, Shop. Cartouche et Shipping Protection : Boutique en ligne | ✓ · Google et Facebook une fois les applis installées (sans Shipping Protection) |
 | Collection, pages, menus | `frontpage` « Home page » (le pommeau) · `contact`, `our-story` · `data-sharing-opt-out` (créée par Shopify) sur le modèle `our-story` · menu principal (5 liens) et pied de page (Search + Your Privacy Choices) | ✓ |
 | Bloc des packs | Définition `plush_bundle` (39 champs, storefront `PUBLIC_READ`) + entrée `main` avec ses 4 images. Le bloc s'affiche sur la fiche | ✓ · le badge dit encore « BLACK FRIDAY » |
 | PLUSHFAM | −20 %, une fois par client, tout le catalogue, cumulable avec la livraison, actif depuis le 11 déc., sans fin | ✓ |
-| Livraison et marchés | La boutique est en « livraison par marché » : marchés **United States** et **International** (235 pays) créés, chacun avec sa livraison gratuite (mêmes noms et descriptions). Zones aussi ajoutées au profil général | ✓ · **Shopify a créé un marché « Belgique »** (et une zone « Domestic » à 7 € / 11 €) : à supprimer après le oui de Yasser |
+| Livraison et marchés | La boutique est en « livraison par marché » : marchés **United States** et **International** (235 pays) créés, chacun avec sa livraison gratuite (mêmes noms et descriptions). Zones aussi ajoutées au profil général | ✓ · le marché « Belgique » créé par Shopify (et sa zone à 7 € / 11 €) est supprimé, la Belgique est dans International (oui de Yasser) |
 | Politiques remboursement et livraison | Le connecteur n'a pas le droit `write_legal_policies` | ⏳ **Yasser colle** `shopify/policies/refund-policy.html` et `shipping-policy.html` (Paramètres > Politiques, bouton `<>`) |
 | Contact et Conditions (LLC) | Brouillons dans `policies/*-LLC-a-valider.html` | ⏳ après le oui de Yasser, collés par lui |
-| Thème | « Copie de olivia-15-2-7 » (non publié) : ancien CDN remplacé partout, 4 vidéos repointées, `27.png`/`24.png` → `.jpg`, **hero v5.1 posé en haut** (sous la ligne de garanties), ancien diaporama masqué (pas supprimé). Capture faite, rendu OK sur PC et téléphone | ✓ · publication après le oui de Yasser · vérifier que cette copie est bien à jour avec le thème en ligne |
-| Emails | URLs passées au nouveau CDN dans `shopify/notifications/` et `liquid-perso/` | ⏳ Yasser colle les modèles (Paramètres > Notifications) |
+| Thème | « Copie de olivia-15-2-7 » (non publié) : ancien CDN remplacé partout, 4 vidéos repointées, `27.png`/`24.png` → `.jpg`, **hero v5.1 posé en haut** (sous la ligne de garanties), ancien diaporama masqué (pas supprimé). Capture faite, rendu OK sur PC et téléphone | ✓ **publié** le 11 déc. (oui de Yasser) · vérifier que cette copie était bien à jour avec l'ancien thème en ligne |
+| Emails | URLs passées au nouveau CDN dans `shopify/notifications/` et `liquid-perso/` | ⏳ Yasser colle les modèles (Paramètres > Notifications) : aucune API Shopify ne modifie les modèles d'email |
 
 Les références à des images absentes (une trentaine, images de démo du thème Olivia : logos de magazines, icônes svgrepo…) l'étaient déjà dans l'ancienne boutique : rien de perdu.
 
