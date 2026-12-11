@@ -98,4 +98,4 @@ Pour l'import, prendre les politiques de `shopify/policies/` : même texte que l
 
 1. La politique de livraison dit « We ship to addresses in the United States », alors que la boutique livre 237 pays. Il faut aligner l'un ou l'autre.
 2. « All import duties and customs fees are included » : à confirmer **par écrit** avec le nouveau fournisseur (DDP, CLAUDE.md §3).
-3. Le texte de Contact dit « based in Belgium » et l'article 11 des Conditions applique le droit belge. **À adapter si la boutique passe au nom de la LLC de ton oncle.**
+3. **Confirmé le 11 déc. : la nouvelle boutique est au nom de LESBOUT LLC**, une LLC du Wyoming à membre unique (celle de l'oncle de Yasser). Avant d'importer les politiques, adapter le texte de Contact (« based in Belgium ») et l'article 11 des Conditions (droit belge). Le nom et l'adresse légaux sont ceux de la lettre EIN, que Yasser a. Ses papiers ne vont pas dans le dépôt.
