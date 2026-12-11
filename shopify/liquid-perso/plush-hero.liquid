@@ -1,5 +1,6 @@
 {%- comment -%}
-  PLUSH — hero du haut de la page d'accueil (v2, plus sobre).
+  PLUSH — hero du haut de la page d'accueil (v3 : la mise en page de la v1, sans les points,
+  avec un seul bouton et un bas épuré).
 
   INSTALLATION
   1. Personnaliser > Accueil > Ajouter une section > « Liquid personnalisé ». Glisse-la tout en haut,
@@ -11,33 +12,30 @@
   copie le lien https://cdn.shopify.com/... et colle-le dans product_image ci-dessous.
   Vide = la section prend la photo principale du produit.
 
-  Prix et liens : en direct depuis Shopify (product_handle, cartridge_handle).
+  Prix et lien : en direct depuis Shopify (product_handle).
   Textes : phrases vraies uniquement, zéro point d'exclamation, aucun faux compteur.
   animate = false : tout reste immobile.
+  Polices : League Spartan (les gros mots, comme le logo) et Poppins (le reste), uniquement ici.
 {%- endcomment -%}
 
 {%- liquid
   assign product_handle = 'plush-filtered-showerhead'
-  assign cartridge_handle = 'plush-replacement-cartridge'
   assign product_image = ''
-  assign cartridge_image = 'https://cdn.shopify.com/s/files/1/1112/3618/6451/files/cut-cart.png?v=1796169102'
 
-  assign eyebrow_left = 'The filtered shower head'
-  assign eyebrow_right = 'No tools · About 2 minutes'
-  assign word_1 = 'better'
-  assign word_2 = 'water.'
+  assign word_1 = 'Better'
+  assign word_2 = 'Water'
+  assign ghost = 'plush'
   assign lead = 'Plush screws onto the shower you already have. Every drop goes through the filter first.'
-
   assign button = 'Shop Plush'
-  assign price_note = 'Free US shipping'
-  assign guarantee_title = '60-day money-back'
-  assign guarantee_text = 'On day 59, if you don’t love it, you get all your money back.'
-  assign cartridge_label = 'Spare cartridge'
-  assign cartridge_note = 'Swap every 3 months'
+
+  assign fact_1 = 'Free US shipping'
+  assign fact_2 = '60-day money-back guarantee'
+  assign fact_3 = 'Installs without tools'
 
   assign c_bg = '#8A4524'
+  assign c_glow = '#C27443'
   assign c_cream = '#F6F2ED'
-  assign c_ink = '#2B140A'
+  assign c_ink = '#3A1D10'
   assign animate = true
 -%}
 
@@ -66,144 +64,142 @@
   elsif p.featured_image
     assign img = p.featured_image | image_url: width: 1200
   endif
-
-  assign cp = all_products[cartridge_handle]
-  assign c_link = link
-  assign c_price = ''
-  if cp != blank and cp.handle != blank
-    assign c_link = cp.url
-    assign c_price = cp.price_min | money
-  endif
-  assign c_img = cartridge_image | strip
-  if c_img == blank and cp.featured_image
-    assign c_img = cp.featured_image | image_url: width: 400
-  endif
 -%}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
-<section class="plush-hero{% unless animate %} ph-still{% endunless %}" style="--ph-bg:{{ c_bg }};--ph-cream:{{ c_cream }};--ph-ink:{{ c_ink }};">
+<section class="plush-hero{% unless animate %} ph-still{% endunless %}" style="--ph-bg:{{ c_bg }};--ph-glow:{{ c_glow }};--ph-cream:{{ c_cream }};--ph-ink:{{ c_ink }};">
   <div class="ph-card">
-    <div class="ph-top">
-      <span>{{ eyebrow_left | escape }}</span>
-      <span>{{ eyebrow_right | escape }}</span>
-    </div>
-
     <div class="ph-stage">
+      <div class="ph-ghost" aria-hidden="true"><span>{{ ghost | escape }}</span><span>{{ ghost | escape }}</span></div>
+
       <h2 class="ph-words">
         <span class="ph-w ph-w1">{{ word_1 | escape }}</span>
         <span class="ph-w ph-w2">{{ word_2 | escape }}</span>
       </h2>
 
-      <a class="ph-prod" href="{{ link }}" aria-label="{{ alt | escape }}">
+      <a class="ph-prod" href="{{ link }}" tabindex="-1" aria-hidden="true">
         {%- if img != blank -%}
-          <img class="ph-img" src="{{ img }}" alt="{{ alt | escape }}" width="1200" height="960" fetchpriority="high">
+          <img class="ph-img" src="{{ img }}" alt="" width="1200" height="960" fetchpriority="high">
         {%- elsif request.design_mode -%}
           <span class="ph-placeholder">Colle le lien de cut-face.png dans product_image</span>
         {%- endif -%}
-        <i class="ph-floor" aria-hidden="true"></i>
       </a>
 
-      {%- if lead != blank -%}<p class="ph-lead">{{ lead | escape }}</p>{%- endif -%}
+      <div class="ph-intro">
+        {%- if lead != blank -%}<p class="ph-lead">{{ lead | escape }}</p>{%- endif -%}
+        <div class="ph-cta">
+          <a class="ph-btn" href="{{ link }}">{{ button | escape }}</a>
+          {%- if price_label != blank -%}<span class="ph-price">{{ price_label }}</span>{%- endif -%}
+        </div>
+      </div>
     </div>
 
-    <div class="ph-bar">
-      <div class="ph-col ph-buy">
-        <a class="ph-btn" href="{{ link }}">{{ button | escape }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        {%- if price_label != blank -%}<p class="ph-small">{{ price_label }} · {{ price_note | escape }}</p>{%- endif -%}
-      </div>
-      <div class="ph-col ph-guar">
-        <p class="ph-strong">{{ guarantee_title | escape }}</p>
-        <p class="ph-small">{{ guarantee_text | escape }}</p>
-      </div>
-      <a class="ph-col ph-cart" href="{{ c_link }}">
-        {%- if c_img != blank -%}<img src="{{ c_img }}" alt="" width="400" height="400" loading="lazy">{%- endif -%}
-        <span>
-          <span class="ph-strong">{{ cartridge_label | escape }}{% if c_price != blank %} · {{ c_price }}{% endif %}</span>
-          <span class="ph-small">{{ cartridge_note | escape }}</span>
-        </span>
-        <svg class="ph-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
+    <ul class="ph-facts">
+      {%- if fact_1 != blank -%}<li>{{ fact_1 | escape }}</li>{%- endif -%}
+      {%- if fact_2 != blank -%}<li>{{ fact_2 | escape }}</li>{%- endif -%}
+      {%- if fact_3 != blank -%}<li>{{ fact_3 | escape }}</li>{%- endif -%}
+    </ul>
   </div>
 </section>
 <script>
   (function () {
     var s = document.currentScript && document.currentScript.previousElementSibling;
-    if (s && s.classList.contains('plush-hero')) requestAnimationFrame(function () { s.classList.add('is-in'); });
+    if (!s || !s.classList.contains('plush-hero')) return;
+    requestAnimationFrame(function () { s.classList.add('is-in'); });
+    if (s.classList.contains('ph-still')) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var raf = 0;
+    s.addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        var r = s.getBoundingClientRect();
+        s.style.setProperty('--ph-mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+        s.style.setProperty('--ph-my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+      });
+    });
+    s.addEventListener('pointerleave', function () {
+      s.style.setProperty('--ph-mx', 0);
+      s.style.setProperty('--ph-my', 0);
+    });
   })();
 </script>
 
 <style>
-  .plush-hero{padding:12px;background:var(--ph-cream);font-family:'Poppins',sans-serif;-webkit-font-smoothing:antialiased}
+  .plush-hero{--ph-mx:0;--ph-my:0;padding:14px;background:var(--ph-cream);font-family:'Poppins',sans-serif;-webkit-font-smoothing:antialiased}
   .plush-hero *{box-sizing:border-box}
   .plush-hero p{margin:0}
-  .plush-hero .ph-card{container-type:inline-size;position:relative;max-width:1400px;margin:0 auto;border-radius:clamp(20px,2.6vw,36px);overflow:hidden;color:var(--ph-cream);background:radial-gradient(ellipse 34% 52% at 50% 44%,rgba(255,222,190,.22),transparent 70%),var(--ph-bg)}
-
-  .plush-hero .ph-top{display:flex;justify-content:space-between;gap:20px;padding:clamp(18px,2.4cqi,32px) clamp(20px,3.6cqi,52px) 0;font-size:clamp(11px,.95cqi,13px);font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.72}
+  .plush-hero .ph-card{container-type:inline-size;position:relative;max-width:1400px;margin:0 auto;border-radius:clamp(22px,3vw,40px);overflow:hidden;color:var(--ph-cream);background:radial-gradient(62% 75% at 52% 38%,var(--ph-glow) 0%,var(--ph-bg) 72%)}
 
   /* ---------- PC ---------- */
-  .plush-hero .ph-stage{position:relative;height:36cqi;max-height:510px;min-height:360px}
-  .plush-hero .ph-words{position:absolute;inset:0;margin:0;font:inherit;pointer-events:none}
-  .plush-hero .ph-w{position:absolute;display:block;font-family:'League Spartan',sans-serif;font-weight:700;font-size:16cqi;line-height:.78;letter-spacing:-.065em;color:var(--ph-cream);white-space:nowrap}
-  .plush-hero .ph-w1{left:3.2cqi;top:3.5cqi}
-  .plush-hero .ph-w2{right:3.6cqi;top:20cqi;z-index:3}
-  .plush-hero .ph-prod{position:absolute;left:50%;top:1cqi;z-index:2;display:block;width:33cqi;max-width:470px;transform:translateX(-46%)}
-  .plush-hero .ph-img{position:relative;z-index:1;display:block;width:100%;height:auto;filter:drop-shadow(0 1.6cqi 1.4cqi rgba(30,10,2,.35));animation:ph-float 7s ease-in-out infinite}
-  .plush-hero .ph-floor{position:absolute;left:18%;right:18%;bottom:-3cqi;height:3cqi;border-radius:50%;background:radial-gradient(closest-side,rgba(30,10,2,.45),transparent);animation:ph-shadow 7s ease-in-out infinite}
-  .plush-hero .ph-placeholder{display:flex;align-items:center;justify-content:center;aspect-ratio:5/4;border:1.5px dashed rgba(246,242,237,.6);border-radius:20px;padding:20px;text-align:center;font-size:14px}
-  .plush-hero .ph-lead{position:absolute;left:4cqi;top:21cqi;max-width:min(25cqi,330px);font-size:clamp(14px,1.25cqi,17px);line-height:1.55;opacity:.85}
+  .plush-hero .ph-stage{position:relative;height:34cqi;max-height:490px;min-height:400px}
+  .plush-hero .ph-ghost{position:absolute;inset:0;pointer-events:none;user-select:none;font-family:'League Spartan',sans-serif;font-weight:800;text-transform:uppercase;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(246,242,237,.12);transform:translate(calc(var(--ph-mx) * -14px),calc(var(--ph-my) * -10px));transition:transform .4s ease-out}
+  .plush-hero .ph-ghost span{position:absolute;font-size:22cqi;letter-spacing:-.04em;white-space:nowrap}
+  .plush-hero .ph-ghost span:first-child{left:14cqi;top:2.5cqi}
+  .plush-hero .ph-ghost span:last-child{right:-4cqi;top:20cqi}
 
-  .plush-hero .ph-bar{display:grid;grid-template-columns:1fr 1.1fr 1fr;background:var(--ph-cream);color:var(--ph-ink);margin:0 clamp(8px,1cqi,14px) clamp(8px,1cqi,14px);border-radius:clamp(14px,1.8cqi,26px)}
-  .plush-hero .ph-col{padding:clamp(18px,2cqi,28px) clamp(18px,2.4cqi,34px);display:flex;flex-direction:column;justify-content:center;gap:6px}
-  .plush-hero .ph-col + .ph-col{border-left:1px solid rgba(43,20,10,.12)}
-  .plush-hero .ph-strong{font-size:clamp(14px,1.2cqi,17px);font-weight:600;line-height:1.3}
-  .plush-hero .ph-small{font-size:clamp(12px,.98cqi,14px);line-height:1.45;opacity:.66}
-  .plush-hero .ph-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;height:54px;padding:0 22px 0 26px;border-radius:999px;background:var(--ph-ink);color:var(--ph-cream);font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background .2s ease}
-  .plush-hero .ph-btn svg{width:18px;height:18px;transition:transform .2s ease}
-  .plush-hero .ph-btn:hover{background:var(--ph-bg);color:var(--ph-cream)}
-  .plush-hero .ph-btn:hover svg{transform:translateX(3px)}
-  .plush-hero .ph-cart{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;color:var(--ph-ink);text-decoration:none}
-  .plush-hero .ph-cart > span{display:flex;flex-direction:column;gap:4px;flex:1}
-  .plush-hero .ph-cart img{width:58px;height:58px;object-fit:contain;padding:8px;border-radius:14px;background:#E7D3C2;flex:none}
-  .plush-hero .ph-arrow{width:20px;height:20px;flex:none;opacity:.5;transition:transform .2s ease,opacity .2s ease}
-  .plush-hero .ph-cart:hover .ph-arrow{transform:translateX(3px);opacity:1}
-  .plush-hero a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  .plush-hero .ph-words{position:absolute;inset:0;margin:0;font:inherit;pointer-events:none}
+  .plush-hero .ph-w{position:absolute;display:block;font-family:'League Spartan',sans-serif;font-weight:800;text-transform:uppercase;font-size:12cqi;line-height:.82;letter-spacing:-.045em;color:var(--ph-cream);white-space:nowrap}
+  .plush-hero .ph-w1{left:4.5cqi;top:6cqi;transform:translate(calc(var(--ph-mx) * 10px),0)}
+  .plush-hero .ph-w2{right:4.5cqi;top:18.5cqi;z-index:3;transform:translate(calc(var(--ph-mx) * 10px),0)}
+
+  .plush-hero .ph-prod{position:absolute;left:50%;top:2.5cqi;z-index:2;display:block;width:35cqi;max-width:500px;translate:-50% 0;transform:translate(calc(var(--ph-mx) * -22px),calc(var(--ph-my) * -16px));transition:transform .3s ease-out}
+  .plush-hero .ph-img{display:block;width:100%;height:auto;filter:drop-shadow(0 3.5cqi 3cqi rgba(40,15,5,.42));animation:ph-float 7s ease-in-out infinite}
+  .plush-hero .ph-placeholder{display:flex;align-items:center;justify-content:center;aspect-ratio:5/4;border:2px dashed rgba(246,242,237,.6);border-radius:24px;padding:20px;text-align:center;font-size:14px;color:var(--ph-cream)}
+
+  .plush-hero .ph-intro{position:absolute;left:4.5cqi;top:21cqi;z-index:3;width:min(29cqi,400px)}
+  .plush-hero .ph-lead{font-size:clamp(15px,1.25cqi,18px);line-height:1.55;color:var(--ph-cream);opacity:.88;text-wrap:pretty}
+  .plush-hero .ph-cta{display:flex;align-items:center;gap:18px;margin-top:clamp(18px,2cqi,28px)}
+  .plush-hero .ph-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 40px;border-radius:4px;background:var(--ph-cream);color:var(--ph-ink);font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,transform .15s ease}
+  .plush-hero .ph-btn:hover{background:#fff;color:var(--ph-ink)}
+  .plush-hero .ph-btn:active{transform:scale(.98)}
+  .plush-hero .ph-btn:focus-visible{outline:2px solid var(--ph-cream);outline-offset:4px}
+  .plush-hero .ph-price{font-size:15px;font-weight:500;white-space:nowrap;color:var(--ph-cream)}
+
+  .plush-hero .ph-facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(246,242,237,.22)}
+  .plush-hero .ph-facts li{margin:0;padding:clamp(16px,1.7cqi,24px) 16px;text-align:center;font-size:clamp(13px,1.05cqi,15px);line-height:1.4;letter-spacing:.02em;color:var(--ph-cream)}
+  .plush-hero .ph-facts li + li{border-left:1px solid rgba(246,242,237,.22)}
 
   /* ---------- Entrée ---------- */
-  .plush-hero .ph-w,.plush-hero .ph-img,.plush-hero .ph-lead,.plush-hero .ph-bar{opacity:0;transition:opacity .8s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
-  .plush-hero .ph-w1{translate:0 2cqi}
-  .plush-hero .ph-w2{translate:0 2cqi;transition-delay:.1s}
-  .plush-hero .ph-img{translate:0 2cqi;transition-delay:.18s}
-  .plush-hero .ph-lead{transition-delay:.35s}
-  .plush-hero .ph-bar{translate:0 16px;transition-delay:.3s}
-  .plush-hero.is-in .ph-w,.plush-hero.is-in .ph-img,.plush-hero.is-in .ph-lead,.plush-hero.is-in .ph-bar{opacity:1;translate:0 0}
-  @keyframes ph-float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-1cqi) rotate(1.5deg)}}
-  @keyframes ph-shadow{0%,100%{opacity:1;transform:scaleX(1)}50%{opacity:.7;transform:scaleX(.9)}}
+  .plush-hero .ph-w1,.plush-hero .ph-w2,.plush-hero .ph-ghost span,.plush-hero .ph-img,.plush-hero .ph-intro,.plush-hero .ph-facts{opacity:0;transition-property:opacity,translate,scale;transition-duration:.9s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+  .plush-hero .ph-w1{translate:-5cqi 0}
+  .plush-hero .ph-w2{translate:5cqi 0;transition-delay:.1s}
+  .plush-hero .ph-ghost span{transition-delay:.3s}
+  .plush-hero .ph-img{scale:.86;translate:0 -2cqi;transition-delay:.18s}
+  .plush-hero .ph-intro{translate:0 12px;transition-delay:.4s}
+  .plush-hero .ph-facts{transition-delay:.5s}
+  .plush-hero.is-in .ph-w1,.plush-hero.is-in .ph-w2,.plush-hero.is-in .ph-ghost span,.plush-hero.is-in .ph-img,.plush-hero.is-in .ph-intro,.plush-hero.is-in .ph-facts{opacity:1;translate:0 0;scale:1}
+  @keyframes ph-float{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-1.2cqi) rotate(2.5deg)}}
 
   /* ---------- Téléphone ---------- */
   @container (max-width:720px){
-    .plush-hero .ph-top span:last-child{display:none}
-    .plush-hero .ph-stage{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column;padding:4cqi 0 8cqi}
+    .plush-hero .ph-stage{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column;padding:10cqi 0 9cqi}
+    .plush-hero .ph-ghost span{font-size:40cqi}
+    .plush-hero .ph-ghost span:first-child{left:-6cqi;top:30cqi}
+    .plush-hero .ph-ghost span:last-child{right:-12cqi;top:72cqi}
     .plush-hero .ph-words{display:contents}
-    .plush-hero .ph-w{position:relative;font-size:27cqi}
-    .plush-hero .ph-w1{order:1;left:auto;top:auto;align-self:flex-start;margin-left:4cqi}
-    .plush-hero .ph-prod{order:2;position:relative;left:auto;top:auto;transform:none;align-self:center;width:72cqi;max-width:none;margin:-6cqi 0 -4cqi}
-    .plush-hero .ph-w2{order:3;right:auto;top:auto;align-self:flex-end;margin-right:4cqi}
-    .plush-hero .ph-lead{order:4;position:static;max-width:none;margin:7cqi 6cqi 0;font-size:15px}
-    .plush-hero .ph-bar{grid-template-columns:1fr}
-    .plush-hero .ph-col{padding:18px 20px}
-    .plush-hero .ph-col + .ph-col{border-left:0;border-top:1px solid rgba(43,20,10,.12)}
+    .plush-hero .ph-w{position:relative;font-size:23cqi}
+    .plush-hero .ph-w1{order:1;left:auto;top:auto;align-self:flex-start;margin-left:5cqi}
+    .plush-hero .ph-prod{order:2;position:relative;left:auto;top:auto;translate:none;align-self:center;width:78cqi;max-width:none;margin:-9cqi 0 -11cqi}
+    .plush-hero .ph-w2{order:3;right:auto;top:auto;align-self:flex-end;margin-right:5cqi}
+    .plush-hero .ph-intro{order:4;position:relative;left:auto;top:auto;width:auto;margin:8cqi 6cqi 0}
+    .plush-hero .ph-lead{font-size:16px}
+    .plush-hero .ph-cta{flex-direction:column;align-items:stretch;gap:12px;margin-top:22px}
     .plush-hero .ph-btn{width:100%}
-    .plush-hero .ph-buy .ph-small{text-align:center}
+    .plush-hero .ph-price{text-align:center;font-size:14px;opacity:.85}
+    .plush-hero .ph-facts{grid-template-columns:1fr}
+    .plush-hero .ph-facts li{padding:14px 16px;font-size:14px}
+    .plush-hero .ph-facts li + li{border-left:0;border-top:1px solid rgba(246,242,237,.22)}
   }
 
-  .plush-hero.ph-still .ph-img,.plush-hero.ph-still .ph-floor{animation:none}
+  .plush-hero.ph-still .ph-img{animation:none}
   .plush-hero.ph-still *{transition:none!important}
   @media (prefers-reduced-motion:reduce){
-    .plush-hero .ph-img,.plush-hero .ph-floor{animation:none}
+    .plush-hero .ph-img{animation:none}
     .plush-hero *{transition:none!important}
   }
 </style>
