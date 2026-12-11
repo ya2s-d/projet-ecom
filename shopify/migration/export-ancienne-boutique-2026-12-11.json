@@ -1,0 +1,302 @@
+{
+  "exporte_le": "2026-12-11",
+  "lire_d_abord": "shopify/migration/README.md",
+  "source": {
+    "boutique": "Plush",
+    "myshopify": "fjviid-pb.myshopify.com",
+    "domaine": "myplush.us",
+    "plan": "Advanced",
+    "devise": "USD",
+    "unite_poids": "KILOGRAMS",
+    "fuseau": "Europe/Amsterdam",
+    "prix_taxes_incluses": true,
+    "pays_adresse": "BE",
+    "langues": [
+      { "locale": "fr", "primary": true, "published": true },
+      { "locale": "en", "primary": false, "published": true }
+    ],
+    "theme_en_ligne": { "nom": "olivia-15-2-7", "id": "gid://shopify/OnlineStoreTheme/208416997715" },
+    "cdn_fichiers": "https://cdn.shopify.com/s/files/1/1112/3618/6451/files/"
+  },
+
+  "products": [
+    {
+      "handle": "plush-filtered-showerhead",
+      "title": "Plush - Filtered Showerhead",
+      "status": "ACTIVE",
+      "vendor": "Plush",
+      "productType": "",
+      "tags": [],
+      "templateSuffix": "",
+      "descriptionHtml": "",
+      "category": { "id": "gid://shopify/TaxonomyCategory/ha-10-2-6-7", "nom": "Pommes de douche" },
+      "canaux": ["Boutique en ligne", "Point de vente", "Shop", "Google & YouTube", "Facebook & Instagram"],
+      "seo": { "title": null, "description": null },
+      "options": [{ "name": "Pack", "values": ["Plush + Spare Cartridge", "Plush"] }],
+      "variants": [
+        { "option": "Plush + Spare Cartridge", "price": "74.99", "compareAtPrice": "144.02", "sku": null, "taxable": false, "tracked": false, "inventoryPolicy": "DENY", "requiresShipping": true, "weight_kg": 0 },
+        { "option": "Plush", "price": "59.99", "compareAtPrice": "115.00", "sku": null, "taxable": false, "tracked": false, "inventoryPolicy": "DENY", "requiresShipping": true, "weight_kg": 0 }
+      ],
+      "media": ["Image1.png", "2.png", "plush_product_images_-15.png", "3.png", "plush_product_images_-11.png", "4.png", "5.png"],
+      "metafields": [],
+      "non_migre": "Métachamps Judge.me (judgeme.*, reviews.rating 4,7, reviews.rating_count 166) : ces avis ne viennent pas de vrais clients"
+    },
+    {
+      "handle": "shipping-protection",
+      "title": "Shipping Protection",
+      "status": "ACTIVE",
+      "vendor": "Plush",
+      "productType": "Shipping Protection",
+      "tags": [],
+      "templateSuffix": null,
+      "descriptionHtml": "<p>If your order is lost, stolen or arrives damaged, we send you a new one at no cost. Just email us your order number.</p>",
+      "category": null,
+      "canaux": ["Boutique en ligne", "Facebook & Instagram"],
+      "note_canaux": "Nouvelle boutique : Boutique en ligne seulement, sinon elle entre dans le catalogue Meta comme un produit",
+      "seo": { "title": null, "description": null },
+      "options": [{ "name": "Title", "values": ["Default Title"] }],
+      "variants": [
+        { "option": "Default Title", "price": "4.99", "compareAtPrice": null, "sku": "PLUSH-PROTECT", "taxable": true, "tracked": false, "inventoryPolicy": "DENY", "requiresShipping": false, "weight_kg": 0 }
+      ],
+      "media": [],
+      "metafields": [{ "namespace": "seo", "key": "hidden", "type": "number_integer", "value": "1" }]
+    },
+    {
+      "handle": "plush-replacement-cartridge",
+      "title": "Plush Replacement Cartridge",
+      "status": "ACTIVE",
+      "vendor": "Plush",
+      "productType": "Replacement Cartridge",
+      "tags": [],
+      "templateSuffix": "cardridge",
+      "descriptionHtml": "<p>A fresh cartridge for your Plush filtered shower head. Unscrew the old one, screw in the new one. No tools needed.</p>",
+      "category": { "id": "gid://shopify/TaxonomyCategory/na", "nom": "Non classé" },
+      "canaux": ["Boutique en ligne", "Facebook & Instagram"],
+      "seo": { "title": null, "description": null },
+      "options": [{ "name": "Title", "values": ["Default Title"] }],
+      "variants": [
+        { "option": "Default Title", "price": "29.00", "compareAtPrice": null, "sku": "PLUSH-CARTRIDGE", "taxable": true, "tracked": false, "inventoryPolicy": "DENY", "requiresShipping": true, "weight_kg": 0 }
+      ],
+      "media": ["cut-cart.png"],
+      "metafields": []
+    }
+  ],
+
+  "collections": [
+    { "handle": "frontpage", "title": "Home page", "descriptionHtml": "", "templateSuffix": null, "sortOrder": "MOST_RELEVANT", "image": null, "products": ["plush-filtered-showerhead"] }
+  ],
+
+  "pages": [
+    { "handle": "contact", "title": "Contact", "templateSuffix": "contact", "isPublished": true, "body": "" },
+    { "handle": "our-story", "title": "Our Story", "templateSuffix": null, "isPublished": true, "body": "<p>Plush started with a simple question: what's in the water we shower in every day?</p><p>Our full story is coming soon.</p>" },
+    { "handle": "data-sharing-opt-out", "title": "Your privacy choices", "templateSuffix": "our-story", "auto": "Page créée par Shopify (Paramètres > Confidentialité des clients) : ne pas la recréer à la main, puis lui mettre le modèle our-story. Texte EN : shopify/policies/privacy-choices-page-en.html" }
+  ],
+
+  "menus": [
+    { "handle": "main-menu", "title": "Menu principal", "items": [
+      { "title": "Home", "type": "FRONTPAGE", "url": "/" },
+      { "title": "The Shower Head", "type": "PRODUCT", "handle": "plush-filtered-showerhead" },
+      { "title": "Replacement Cartridge", "type": "PRODUCT", "handle": "plush-replacement-cartridge" },
+      { "title": "Our Story", "type": "PAGE", "handle": "our-story" },
+      { "title": "Contact", "type": "PAGE", "handle": "contact" }
+    ] },
+    { "handle": "footer", "title": "Menu du pied de page", "items": [
+      { "title": "Search", "type": "SEARCH", "url": "/search" },
+      { "title": "Your privacy choices", "type": "PAGE", "handle": "data-sharing-opt-out" }
+    ] },
+    { "handle": "customer-account-main-menu", "auto": "Créé par Shopify (Orders, Profile)" }
+  ],
+
+  "blogs": [{ "handle": "actualites", "title": "Actualités", "templateSuffix": null, "articles": [] }],
+
+  "url_redirects": [],
+
+  "discounts": [
+    { "code": "PLUSHFAM", "title": "PLUSHFAM (carte dans la boîte)", "type": "DiscountCodeBasic", "percentage": 0.2, "items": "all", "appliesOncePerCustomer": true, "usageLimit": null, "minimum": null, "startsAt": "2026-11-09T00:00:00Z", "endsAt": null, "combinesWith": { "orderDiscounts": false, "productDiscounts": false, "shippingDiscounts": true } },
+    { "code": "Plushya2s", "title": "Plushya2s", "type": "DiscountCodeBasic", "percentage": 1, "items": "ciblage non lu (pas tous les produits)", "appliesOncePerCustomer": false, "startsAt": "2026-11-20T00:00:01Z", "a_recreer": false, "note": "Code de test à -100 % : pas recréé" }
+  ],
+
+  "metaobjects": {
+    "plush_bundle": {
+      "definition": {
+        "type": "plush_bundle",
+        "name": "Plush bundle",
+        "displayNameKey": "o1_title",
+        "access": { "admin": "PUBLIC_READ_WRITE", "storefront": "PUBLIC_READ" },
+        "capabilities": "aucune (ni publishable, ni translatable, ni renderable)",
+        "lu_par": "snippets/plush-bundle.liquid : shop.metaobjects.plush_bundle.main (sans accès storefront PUBLIC_READ, le bloc reste vide)",
+        "fields": [
+          ["selected", "number_integer", "Pack sélectionné au départ (1, 2 ou 3)"],
+          ["o1_title", "single_line_text_field", "Pack 1 — Titre"],
+          ["o1_tag", "single_line_text_field", "Pack 1 — Texte sous le titre (ex. Most Popular)"],
+          ["o1_includes", "single_line_text_field", "Pack 1 — Contenu du pack"],
+          ["o1_promo", "single_line_text_field", "Pack 1 — Badge promo (après « • » = surligné)"],
+          ["o1_note", "multi_line_text_field", "Pack 1 — Petite note"],
+          ["o2_title", "single_line_text_field", "Pack 2 — Titre"],
+          ["o2_tag", "single_line_text_field", "Pack 2 — Texte sous le titre"],
+          ["o2_includes", "single_line_text_field", "Pack 2 — Contenu du pack"],
+          ["o2_promo", "single_line_text_field", "Pack 2 — Badge promo"],
+          ["o2_note", "multi_line_text_field", "Pack 2 — Petite note"],
+          ["o3_title", "single_line_text_field", "Pack 3 — Titre (si 3e variante)"],
+          ["o3_tag", "single_line_text_field", "Pack 3 — Texte sous le titre"],
+          ["o3_includes", "single_line_text_field", "Pack 3 — Contenu du pack"],
+          ["o3_promo", "single_line_text_field", "Pack 3 — Badge promo"],
+          ["o3_note", "multi_line_text_field", "Pack 3 — Petite note"],
+          ["gifts_title", "single_line_text_field", "Cadeaux — Titre en gras (ex. FREE GIFTS)"],
+          ["gifts_title_rest", "single_line_text_field", "Cadeaux — Suite du titre (ex. With Your Order)"],
+          ["gifts_badge", "single_line_text_field", "Cadeaux — Texte du badge (ex. FREE)"],
+          ["g1_label", "single_line_text_field", "Cadeau 1 — Nom"],
+          ["g1_image", "file_reference", "Cadeau 1 — Image"],
+          ["g1_value", "single_line_text_field", "Cadeau 1 — Valeur barrée (optionnel, ex. $16)"],
+          ["g2_label", "single_line_text_field", "Cadeau 2 — Nom"],
+          ["g2_image", "file_reference", "Cadeau 2 — Image"],
+          ["g2_value", "single_line_text_field", "Cadeau 2 — Valeur barrée (optionnel)"],
+          ["g3_label", "single_line_text_field", "Cadeau 3 — Nom"],
+          ["g3_image", "file_reference", "Cadeau 3 — Image"],
+          ["g3_value", "single_line_text_field", "Cadeau 3 — Valeur barrée (optionnel)"],
+          ["g4_label", "single_line_text_field", "Cadeau 4 — Nom (vide = pas de 4e cadeau)"],
+          ["g4_image", "file_reference", "Cadeau 4 — Image"],
+          ["g4_value", "single_line_text_field", "Cadeau 4 — Valeur barrée (optionnel)"],
+          ["accent", "color", "Couleur principale (prix, badge, bordures)"],
+          ["highlight", "color", "Couleur du texte surligné dans le badge promo"],
+          ["o1_image", "file_reference", "Pack 1 — Image (vide = 1re photo du produit)"],
+          ["o2_image", "file_reference", "Pack 2 — Image (vide = 2e photo du produit)"],
+          ["o3_image", "file_reference", "Pack 3 — Image (vide = 3e photo du produit)"],
+          ["color_title", "single_line_text_field", "Couleur — Titre (ex. CHOOSE YOUR COLOR)"],
+          ["color_name", "single_line_text_field", "Couleur — Nom (vide = barre masquée)"],
+          ["color_image", "file_reference", "Couleur — Image du pommeau (fond transparent idéal)"]
+        ]
+      },
+      "entries": [
+        { "handle": "main", "fields": {
+          "selected": "1",
+          "o1_title": "Plush Duo",
+          "o1_tag": "Best Value",
+          "o1_includes": "Includes: Shower head + 2 filters",
+          "o1_promo": "BLACK FRIDAY • 2ND FILTER INCLUDED",
+          "o1_note": "Your 2nd filter is ready when the first one is done. No reorder, no wait.",
+          "o2_title": "Plush Solo",
+          "o2_includes": "Includes: Shower head + 1 filter",
+          "gifts_title": "FREE GIFTS",
+          "gifts_title_rest": "With Your Order",
+          "gifts_badge": "FREE",
+          "g1_label": "Free Shipping",
+          "g1_image": { "fichier": "plush-cadeau-livraison.png" },
+          "g1_value": "$14",
+          "g2_label": "Know Your Water eBook",
+          "g2_image": { "fichier": "plush-cadeau-ebook.jpg" },
+          "g2_value": "$20",
+          "g3_label": "Launch Discount Included",
+          "g3_image": { "fichier": "Your_paragraph_text-5.png" },
+          "accent": "#8A4524",
+          "highlight": "#FFD9B8",
+          "color_title": "CHOOSE YOUR COLOR",
+          "color_image": { "fichier": "plush-chrome-tuile.png" }
+        } }
+      ]
+    },
+    "shopify--knowledge-base-fact": { "a_recreer": false, "note": "7 faits générés par Shopify (pays de livraison, politiques, adresse, Shop Pay) : Shopify les recrée" }
+  },
+
+  "shipping": {
+    "profil": "Profil général",
+    "lieu": "1 lieu à Schaerbeek (BE), qui traite les commandes en ligne",
+    "zones": [
+      { "name": "United States", "countries": ["US"], "rates": [{ "name": "Free Shipping · 7–12 business days", "price": "0.00", "description": "Tracked delivery in 7–12 business days" }] },
+      { "name": "Rest of world", "countries": ["REST_OF_WORLD"], "rates": [{ "name": "Free Shipping · Tracked", "price": "0.00", "description": "Free tracked international delivery" }] }
+    ]
+  },
+
+  "markets": [
+    { "name": "United States", "handle": "us", "type": "REGION", "status": "ACTIVE" },
+    { "name": "International", "handle": "international", "type": "REGION", "status": "ACTIVE" }
+  ],
+
+  "apps_installees": ["Messaging (Shopify Inbox)", "Judge.me Reviews", "Translate & Adapt", "Digital Products", "MP ‑ Store Migration & Import", "Filey", "Shopify Claude Connector App"],
+
+  "policies": {
+    "CONTACT_INFORMATION": "Identique à shopify/policies/contact-information.html (vérifié par empreinte SHA-256)",
+    "TERMS_OF_SERVICE": "Identique à shopify/policies/terms-of-service.html (vérifié par empreinte SHA-256)",
+    "REFUND_POLICY": "shopify/migration/policies/refund-policy.html : version en ligne du 28 oct., différente de shopify/policies/refund-policy.html",
+    "SHIPPING_POLICY": "shopify/migration/policies/shipping-policy.html : version en ligne du 28 oct., différente de shopify/policies/shipping-policy.html",
+    "PRIVACY_POLICY": "Gérée par Shopify (mise à jour le 10 déc., avec traduction EN) : la générer depuis le modèle Shopify. Version EN de référence : shopify/policies/privacy-policy-en.html"
+  },
+
+  "traductions": {
+    "produits": "aucune",
+    "pages": "seule data-sharing-opt-out a une version EN (générée par Shopify)",
+    "politiques": "seule la politique de confidentialité a une version EN",
+    "theme_en": "4 719 textes anglais, tous issus des fichiers de langue du thème (updatedAt vide : aucun saisi à la main). Ils partent avec le zip"
+  },
+
+  "theme": {
+    "en_ligne": "olivia-15-2-7",
+    "themeStoreId": null,
+    "licence": "Pas un thème du Theme Store de Shopify : le zip s'installe sans licence Shopify à racheter",
+    "export": "Téléchargé par Yasser : Boutique en ligne > Thèmes > « … » > Télécharger le fichier du thème. Le zip contient tout (sections, réglages, modèles, code perso)",
+    "gros_fichiers": "templates/product.json 156 Ko, templates/product.cardridge.json 145 Ko, templates/index.json 93 Ko",
+    "autres_themes": "12 thèmes non publiés (anciens essais) : non migrés"
+  },
+
+  "clients": "Export CSV par Yasser (Clients > Exporter), import dans la nouvelle boutique. Le fichier ne va jamais dans le dépôt",
+  "cdn_en_dur": {
+    "prefixe": "https://cdn.shopify.com/s/files/1/1112/3618/6451/files/",
+    "fichiers_du_depot": ["shopify/notifications/build_emails.py", "shopify/notifications/plush/*.liquid (9 emails)", "shopify/notifications/plush/ebook_digital_products.html", "shopify/liquid-perso/plush-cartouche-upsell.liquid", "shopify/liquid-perso/plush-header-garanties.liquid"],
+    "images": ["plush-email-logo.png", "plush-email-hero-duo.jpg", "plush-email-hero-shower.jpg", "plush-email-cartridge.jpg", "plush-email-ebook.jpg", "plush-email-protection.png", "plush_product_images_-2.png"],
+    "note": "Toutes présentes dans files.images. Après l'import, remplacer le préfixe par celui de la nouvelle boutique (mêmes noms de fichiers). Le thème peut aussi en contenir : chercher 1112/3618/6451 dans le thème importé"
+  },
+
+  "commandes": "Non migrables, et rien à perdre : 0 vraie commande (la #1001 était un achat test)",
+
+  "files": {
+    "images": [
+      "Logo_Typographique_Noir_Beige.png", "Gemini_Generated_Image_dl4szadl4szadl4s.jpg", "2.png", "3.png", "4.png", "5.png", "Image1.png",
+      "plush-chrome-tuile.png", "plush-cadeau-livraison.png", "plush-cadeau-ebook.jpg", "plush-cadeau-reduc.png", "Your_paragraph_text-5.png",
+      "imgi_179_BEFORE_optimized.gif", "plush_product_images.png", "plush_product_images_-2.png", "plush_product_images_-5.png",
+      "Gemini_Generated_Image__2.jpg", "plush_product_images.svg", "plush_product_images_-6.png",
+      "imgi_210_icon_carbon_kdf.webp", "imgi_208_icon_calcium.webp", "imgi_213_icon_cotton.webp", "imgi_211_icon_carbon.webp",
+      "plush_product_images_-7.png", "imgi_62.jpg", "plush_product_images_-8.png", "plush_product_images_-9.png", "plush_product_images_-10.png",
+      "Gemini_Generated_Image.jpg", "Gemini_Generated_Image-2.jpg",
+      "Gemini_Generated_Image_z6u92wz6u92wz6u9.jpg", "Gemini_Generated_Image_yy99qbyy99qbyy99.jpg", "Gemini_Generated_Image_wxw5enwxw5enwxw5.jpg",
+      "Gemini_Generated_Image_u7z0txu7z0txu7z0.jpg", "Gemini_Generated_Image_rvy6iirvy6iirvy6.jpg", "Gemini_Generated_Image_pfl9lfpfl9lfpfl9.jpg",
+      "Gemini_Generated_Image_oe2ri5oe2ri5oe2r.jpg", "Gemini_Generated_Image_oq1c6oq1c6oq1c6o.jpg", "Gemini_Generated_Image_mda97cmda97cmda9.jpg",
+      "Gemini_Generated_Image_esbbcsesbbcsesbb.jpg", "Gemini_Generated_Image_bh0xpobh0xpobh0x.jpg", "Gemini_Generated_Image_cnv6h1cnv6h1cnv6.jpg",
+      "Gemini_Generated_Image_a7wzbia7wzbia7wz.jpg", "Gemini_Generated_Image_b455c1b455c1b455.jpg", "Gemini_Generated_Image_5r12bk5r12bk5r12.jpg",
+      "Gemini_Generated_Image_3xy73t3xy73t3xy7.jpg", "Gemini_Generated_Image_3xy73t3xy73t3xy7_adbd35a2-356a-42d1-b941-0a676fb8a0ad.jpg",
+      "plush_product_images_-11.png", "plush_product_images_-12.png", "download.png", "plush_product_images_-13.png", "plush_product_images_-15.png",
+      "plush_product_images_-16.png", "plush_product_images_-17.png", "plush_product_images_-18.png", "plush_product_images_-19.png",
+      "plush_product_images_-20.png", "plush_product_images_-21.png", "plush_product_images_-23.png", "plush_product_images_-24.png",
+      "plush_product_images_-25.png", "Your_paragraph_text.png", "plush_product_images_-26.png", "plush_product_images_-28.png",
+      "plush-email-logo.png", "plush-email-hero-duo.jpg", "plush-email-hero-shower.jpg", "plush-email-cartridge.jpg", "plush-email-ebook.jpg", "plush-email-protection.png",
+      "24.png", "27.png", "29.png", "28.png", "27_b8f6aece-b1e3-4e4f-9277-bc38f58e07db.png", "26.png", "25.png", "24_c1e4fab8-7e7b-4278-a83d-bf78f5d1fdbd.png",
+      "23.png", "22.png", "17.png", "16.png", "21.png", "20.png", "19.png", "14.png", "18.png", "15.png", "13.png", "12.png", "11.png",
+      "10.png", "9.png", "8.png", "7.png", "6.png", "5_865cf677-e8d4-4d5f-835f-3f98ee0e1e24.png", "4_739930cc-245f-45a9-83ad-d4316ec010b4.png",
+      "3_09d3fc30-e6c2-4892-84c0-a8f9f9280777.png", "2_e83c2c46-9c3e-4030-acc8-30c98ed79a81.png", "1.png", "cut-cart.png"
+    ],
+    "alts": {
+      "plush-chrome-tuile.png": "Plush filtered shower head, chrome",
+      "plush-cadeau-livraison.png": "Free Shipping",
+      "plush-cadeau-ebook.jpg": "Plush: Know Your Water eBook",
+      "plush-cadeau-reduc.png": "Launch Discount Included",
+      "plush-email-logo.png": "plush",
+      "plush-email-hero-duo.jpg": "Plush filtered shower head and spare cartridge",
+      "plush-email-hero-shower.jpg": "Plush filtered shower head",
+      "plush-email-cartridge.jpg": "Plush replacement cartridge",
+      "plush-email-ebook.jpg": "Know Your Water, free eBook",
+      "plush-email-protection.png": "Shipping protection"
+    },
+    "videos": [
+      { "filename": "12.mp4", "source": "https://cdn.shopify.com/videos/c/vp/3dc36e2bb4454447a39ae9f87fbdec4f/3dc36e2bb4454447a39ae9f87fbdec4f.HD-720p-1.6Mbps-98562697.mp4" },
+      { "filename": "video plush 5sec.mp4", "source": "https://cdn.shopify.com/videos/c/vp/770c06f567ce4ada87388e370c2d1294/770c06f567ce4ada87388e370c2d1294.HD-720p-1.6Mbps-98562972.mp4" },
+      { "filename": "Your paragraph text.mp4", "source": "https://cdn.shopify.com/videos/c/vp/c9deb16558d74d0fa85c46c86b21a256/c9deb16558d74d0fa85c46c86b21a256.HD-720p-1.6Mbps-98563215.mp4" },
+      { "filename": "Untitled design.mp4", "source": "https://cdn.shopify.com/videos/c/vp/c1f50c40c97d42fdba10e341fc1a8bb2/c1f50c40c97d42fdba10e341fc1a8bb2.HD-1080p-7.2Mbps-98563573.mp4" },
+      { "filename": "Untitled design-2.mp4", "source": "https://cdn.shopify.com/videos/c/vp/77dadba3ad1946f588e9aaaf4d884174/77dadba3ad1946f588e9aaaf4d884174.HD-1080p-4.8Mbps-98565701.mp4" },
+      { "filename": "FullSizeRender.mov", "source": "https://cdn.shopify.com/videos/c/vp/192c7fee22b04f2985e461c65a80e912/192c7fee22b04f2985e461c65a80e912.HD-1080p-7.2Mbps-98566358.mp4" },
+      { "filename": "FullSizeRender_f92efe45-d045-4590-a595-afb4705d78be.mov", "source": "https://cdn.shopify.com/videos/c/vp/e2fd8d71e6494758bd191fb42cc9569b/e2fd8d71e6494758bd191fb42cc9569b.HD-720p-4.5Mbps-98566500.mp4" },
+      { "filename": "FullSizeRender_539221e2-9998-42f6-9932-a6f6ae31703b.mov", "source": "https://cdn.shopify.com/videos/c/vp/9d0860ca7fbf4433837bb12c0c8e25f4/9d0860ca7fbf4433837bb12c0c8e25f4.HD-1080p-7.2Mbps-98566837.mp4" }
+    ],
+    "autres": [
+      { "name": "avis_plush.txt", "mimeType": "text/plain" }
+    ]
+  }
+}
