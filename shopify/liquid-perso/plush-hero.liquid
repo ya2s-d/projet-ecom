@@ -5,6 +5,8 @@
   bloqué ou retardé par une appli de vitesse ; seuls le produit et les mots font leur entrée ; le produit
   flotte une fois puis s'arrête ; polices et photo chargées sans bloquer l'affichage ; le 1er avantage
   dit ce qu'est Plush.
+  v5.2 (12 déc.) : le hero reste sous le menu et le header (isolation sur .ph-card). Avant, les étoiles,
+  les avantages et le bouton passaient par-dessus le menu ouvert.
 
   INSTALLATION
   1. Personnaliser > Accueil > Ajouter une section > « Liquid personnalisé ». Glisse-la tout en haut,
@@ -207,7 +209,7 @@
   .plush-hero *{box-sizing:border-box}
   .plush-hero ul{list-style:none;margin:0;padding:0}
   .plush-hero li{margin:0}
-  .plush-hero .ph-card{container-type:inline-size;position:relative;max-width:1400px;margin:0 auto;border-radius:clamp(22px,3vw,40px);overflow:hidden;color:var(--ph-cream);background:var(--ph-bg)}
+  .plush-hero .ph-card{isolation:isolate}.ph-card{container-type:inline-size;position:relative;max-width:1400px;margin:0 auto;border-radius:clamp(22px,3vw,40px);overflow:hidden;color:var(--ph-cream);background:var(--ph-bg)}
   /* La lueur reste derrière le produit : le texte garde un contraste d'au moins 4,5:1 */
   .plush-hero .ph-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(30% 64% at 50% 32%,var(--ph-glow) 0%,var(--ph-bg) 72%)}
 
