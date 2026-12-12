@@ -20,6 +20,7 @@
 | Contact et Conditions (LLC) | Brouillons dans `policies/*-LLC-a-valider.html` | ⏳ après le oui de Yasser, collés par lui |
 | Thème | « Copie de olivia-15-2-7 » (non publié) : ancien CDN remplacé partout, 4 vidéos repointées, `27.png`/`24.png` → `.jpg`, **hero v5.1 posé en haut** (sous la ligne de garanties), ancien diaporama masqué (pas supprimé). Capture faite, rendu OK sur PC et téléphone | ✓ **publié** le 11 déc. (oui de Yasser) · vérifier que cette copie était bien à jour avec l'ancien thème en ligne |
 | Emails | URLs passées au nouveau CDN dans `shopify/notifications/` et `liquid-perso/` | ⏳ Yasser colle les modèles (Paramètres > Notifications) : aucune API Shopify ne modifie les modèles d'email |
+| Thème : variantes Solo et Duo | Le footer et le tiroir du panier gardaient les IDs de l'ancienne boutique : le passage Solo → Duo dans le panier ne marchait pas. Remplacés par Duo `69065890038099` et Solo `69065890070867` (thème, `liquid-perso/plush-footer.liquid`, `snippets/cart-drawer.liquid`) | ✓ enregistré le 12 déc. · ⏳ publié après le oui de Yasser |
 
 Les références à des images absentes (une trentaine, images de démo du thème Olivia : logos de magazines, icônes svgrepo…) l'étaient déjà dans l'ancienne boutique : rien de perdu.
 
